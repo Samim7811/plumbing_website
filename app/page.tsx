@@ -24,6 +24,7 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [activeService, setActiveService] = useState<(typeof services)[number] | null>(null);
+  const [serviceSubmitted, setServiceSubmitted] = useState(false);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -104,7 +105,7 @@ export default function Home() {
 
       <section className="services section-pad" id="services">
         <div className="section-head reveal"><div><div className="section-kicker">02 / WHAT WE DO</div><h2>Solutions for every<br/><em>drop & detail.</em></h2></div><p>From routine maintenance to urgent repairs, we bring the right tools and the right attention to every job.</p></div>
-        <div className="service-grid">{services.map((service) => { const Icon = service.icon; return <button type="button" className="service-card reveal" onClick={() => setActiveService(service)} key={service.number}><div className="service-card-top"><span>{service.number}</span><Icon size={25}/></div><h3>{service.title}</h3><p>{service.text}</p><span className="service-arrow"><ArrowUpRight size={17}/></span></button>; })}</div>
+        <div className="service-grid">{services.map((service) => { const Icon = service.icon; return <button type="button" className="service-card reveal" onClick={() => { setActiveService(service); setServiceSubmitted(false); }} key={service.number}><div className="service-card-top"><span>{service.number}</span><Icon size={25}/></div><h3>{service.title}</h3><p>{service.text}</p><span className="service-arrow"><ArrowUpRight size={17}/></span></button>; })}</div>
         <div className="services-foot"><span>NOT SURE WHAT YOU NEED?</span><a href="#contact">LET’S FIGURE IT OUT TOGETHER <ArrowRight size={15}/></a></div>
       </section>
 
@@ -112,7 +113,7 @@ export default function Home() {
       {activeService && (
         <div className="service-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveService(null); }}>
           <section className="service-modal" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
-            <button className="service-modal-close" type="button" aria-label="Close service details" onClick={() => setActiveService(null)}><X size={20}/></button>
+            <button className="service-modal-close" type="button" aria-label="Close service details" onClick={() => { setActiveService(null); setServiceSubmitted(false); }}><X size={20}/></button>
             <div className="plumber-stage" aria-hidden="true">
               <div className="plumber-shadow"/>
               <div className="plumber-character">
@@ -128,12 +129,52 @@ export default function Home() {
               <div className="push-panel"><span className="panel-kicker">AQUAFLOW SERVICE</span><strong>LET’S FIX<br/>THAT FLOW.</strong><span className="panel-line"/></div>
               <span className="plumber-spark spark-one">✦</span><span className="plumber-spark spark-two">✧</span>
             </div>
-            <div className="service-modal-content">
-              <span className="section-kicker">SERVICE {activeService.number} / AQUAFLOW EXPERTISE</span>
-              <h2 id="service-modal-title">{activeService.title}</h2>
-              <p>{activeService.text}</p>
-              <div className="service-modal-points"><span><Check size={15}/> Careful diagnosis</span><span><Check size={15}/> Clear upfront estimate</span><span><Check size={15}/> Quality workmanship</span></div>
-              <a className="button button-blue" href="#contact" onClick={() => setActiveService(null)}>REQUEST THIS SERVICE <ArrowUpRight size={16}/></a>
+            <div className="service-modal-content service-booking-content">
+              {serviceSubmitted ? (
+                <div className="booking-success" role="status">
+                  <div className="success-confetti"><i>✦</i><i>✧</i><i>✦</i><i>✧</i></div>
+                  <div className="success-plumber">
+                    <div className="plumber-shadow"/>
+                    <div className="plumber-character plumber-happy">
+                      <div className="plumber-helmet"><i/></div>
+                      <div className="plumber-head"><i className="plumber-eye eye-left"/><i className="plumber-eye eye-right"/><i className="plumber-smile"/></div>
+                      <div className="plumber-neck"/>
+                      <div className="plumber-body"><i className="overall-strap strap-left"/><i className="overall-strap strap-right"/><i className="overall-pocket"/><i className="plumber-belt"/><i className="tool-hammer"/></div>
+                      <div className="plumber-arm arm-left"><i className="plumber-glove"/></div>
+                      <div className="plumber-arm arm-right"><i className="plumber-glove"/></div>
+                      <div className="plumber-leg leg-left"/><div className="plumber-leg leg-right"/>
+                      <div className="plumber-boot boot-left"/><div className="plumber-boot boot-right"/>
+                    </div>
+                  </div>
+                  <span className="success-check"><Check size={20}/></span>
+                  <span className="section-kicker">AQUAFLOW SERVICE REQUEST</span>
+                  <h2 id="service-modal-title">Request received!</h2>
+                  <p>Thanks for choosing AquaFlow. Your {activeService.title.toLowerCase()} request has been noted in this demo. Our team will be ready to help.</p>
+                  <button className="button button-blue success-done" type="button" onClick={() => { setActiveService(null); setServiceSubmitted(false); }}>DONE <Check size={16}/></button>
+                </div>
+              ) : (
+                <>
+                  <span className="section-kicker">SERVICE {activeService.number} / BOOK A PLUMBER</span>
+                  <h2 id="service-modal-title">{activeService.title}</h2>
+                  <p className="booking-intro">{activeService.text}</p>
+                  <form className="service-booking-form" onSubmit={(event) => { event.preventDefault(); setServiceSubmitted(true); }}>
+                    <label>Full name<input name="name" autoComplete="name" required placeholder="e.g. Alex Morgan"/></label>
+                    <div className="booking-form-row">
+                      <label>Email address<input name="email" type="email" autoComplete="email" required placeholder="alex@email.com"/></label>
+                      <label>Phone number<input name="phone" type="tel" autoComplete="tel" required placeholder="+1 555 000 0000"/></label>
+                    </div>
+                    <label>Street address<input name="address" autoComplete="street-address" required placeholder="House number and street name"/></label>
+                    <div className="booking-form-row">
+                      <label>City<input name="city" autoComplete="address-level2" required placeholder="Your city"/></label>
+                      <label>State / ZIP code<input name="region" autoComplete="address-level1" required placeholder="State, ZIP / Postal code"/></label>
+                    </div>
+                    <label>Selected service<select name="service" value={activeService.title} readOnly aria-readonly="true"><option value={activeService.title}>{activeService.title}</option></select></label>
+                    <label>Tell us about the issue<textarea name="message" rows={3} placeholder="Describe the problem, preferred visit time, or any helpful details..."/></label>
+                    <button className="button button-blue service-booking-submit" type="submit">SUBMIT BOOKING REQUEST <ArrowUpRight size={16}/></button>
+                    <small className="booking-privacy">Your details are used to follow up about this service request.</small>
+                  </form>
+                </>
+              )}
             </div>
           </section>
         </div>
