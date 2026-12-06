@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useCan3D } from "./components/useCan3D";
+
+const Hero3D = dynamic(() => import("./components/Hero3D"), { ssr: false });
+const RepairScene3D = dynamic(() => import("./components/RepairScene3D"), { ssr: false });
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Droplets, Gauge, Hammer, Menu, Phone, ShieldCheck, Sparkles, Wrench, X, MapPin, Star, BadgeCheck, Waves } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -21,6 +26,7 @@ const steps = [
 ];
 
 export default function Home() {
+  const can3D = useCan3D();
   const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [activeService, setActiveService] = useState<(typeof services)[number] | null>(null);
@@ -78,6 +84,7 @@ export default function Home() {
           <div className="hero-proof"><div className="avatar-stack"><span>J</span><span>M</span><span>A</span><span>+</span></div><div><div className="stars">★★★★★</div><small>Trusted by homeowners & businesses</small></div></div>
         </div>
         <div className="hero-art" aria-label="Decorative three-dimensional plumbing pipe illustration">
+          {can3D ? <Hero3D /> : <>
           <div className="art-glow"/>
           <div className="art-label label-top"><span className="label-dot"/> PRECISION FITTINGS <b>01 / 03</b></div>
           <div className="pipe-orbit orbit-one"/><div className="pipe-orbit orbit-two"/>
@@ -93,6 +100,7 @@ export default function Home() {
           <div className="art-spec spec-one"><span>01</span><div><b>Engineered connections</b><small>Secure. Sealed. Reliable.</small></div></div>
           <div className="art-spec spec-two"><span><Droplets size={17}/></span><div><b>Better water flow</b><small>Made for everyday living.</small></div></div>
           <div className="art-label label-bottom">BUILT AROUND YOUR FLOW <span>✳</span></div>
+          </>}
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE <ChevronDown size={14}/></span><span>01 — QUALITY IN EVERY CONNECTION</span><span>EST. 2014</span></div>
       </section>
@@ -199,6 +207,7 @@ export default function Home() {
       )}
 
       <section className="feature-band"><div className="feature-art repair-scene" aria-label="Animated plumber repairing a leaking pipe and restoring water flow">
+          {can3D ? <RepairScene3D /> : <>
           <div className="repair-scene-glow"/>
           <div className="repair-label repair-label-top">LIVE REPAIR SIMULATION <span>●</span></div>
           <div className="repair-pipe">
@@ -218,6 +227,7 @@ export default function Home() {
           </div>
           <div className="repair-status"><span className="repair-status-dot"/><div><b>LEAK DETECTED</b><small>Technician is on the job</small></div><strong>FIXING</strong></div>
           <div className="repair-label repair-label-bottom">PRESSURE RESTORED <span>✓</span></div>
+          </>}
         </div><div className="feature-copy reveal"><div className="section-kicker">THE AQUAFLOW DIFFERENCE</div><h2>Precision in the<br/>details. <em>Care in<br/>every visit.</em></h2><p>We respect your home, your schedule and your budget. Expect tidy workspaces, honest recommendations and a team that treats your property like its own.</p><a className="button button-light" href="#contact">LET’S TALK ABOUT YOUR PROJECT <ArrowUpRight size={15}/></a></div><div className="feature-index">AF / 014</div></section>
 
       <section className="process section-pad" id="process"><div className="section-kicker reveal">03 / SIMPLE FROM START TO FINISH</div><div className="section-head"><h2 className="reveal">Three steps to<br/><em>peace of mind.</em></h2><p className="reveal">No confusing process. No guesswork. Just good people making your plumbing problems easier.</p></div><div className="steps">{steps.map(([n,t,d])=><div className="step reveal" key={n}><span className="step-number">{n}</span><div className="step-line"/><h3>{t}</h3><p>{d}</p></div>)}</div></section>
