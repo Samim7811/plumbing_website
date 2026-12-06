@@ -38,3 +38,5 @@ The hero pipe artwork is made with CSS 3D styling and animated on scroll. No ext
 Bookings submitted from the service popup are inserted into `public.plumbing_bookings`. Public visitors can insert requests but cannot read booking records. Review requests from the Supabase Table Editor or build a protected admin area before giving staff access.
 
 The animated repair scene is a CSS 3D-style illustration: a plumber approaches a leaking pipe, turns the valve with a wrench, the leak stops and clean water flow resumes. It is a visual animation, not a real-world simulation.
+
+Set `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD`, and a long random `ADMIN_SESSION_SECRET` in Vercel for the private booking dashboard. After deployment, open `/admin` and sign in with the admin password. Keep the service-role key and admin secrets server-side only; never use a `NEXT_PUBLIC_` prefix for them or commit real credentials. The admin dashboard lists recent requests; public visitors cannot read booking records.
