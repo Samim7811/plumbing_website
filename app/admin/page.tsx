@@ -27,7 +27,17 @@ export default function AdminPage() {
     finally { setLoading(false); }
   }
 
-  useEffect(() => { void loadBookings(); }, []);
+  useEffect(() => {
+    void (async () => {
+      try {
+        const response = await fetch("/api/admin/bookings", { cache: "no-store" });
+        if (response.status === 401) return;
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Could not load bookings.");
+        setBookings(data.bookings); setLoggedIn(true);
+      } catch (e) { setError(e instanceof Error ? e.message : "Could not load bookings."); }
+    })();
+  }, []);
 
   async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setLoading(true); setError("");
