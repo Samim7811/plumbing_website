@@ -186,7 +186,7 @@ export default function Home() {
                       <label>City<input name="city" autoComplete="address-level2" required placeholder="Your city"/></label>
                       <label>State / ZIP code<input name="region" autoComplete="address-level1" required placeholder="State, ZIP / Postal code"/></label>
                     </div>
-                    <label>Selected service<select name="service" value={activeService.title} disabled><option value={activeService.title}>{activeService.title}</option></select></label>
+                    <input type="hidden" name="service" value={activeService.title}/><label>Selected service<select aria-label="Selected service" value={activeService.title} disabled><option value={activeService.title}>{activeService.title}</option></select></label>
                     <label>Tell us about the issue<textarea name="message" rows={3} placeholder="Describe the problem, preferred visit time, or any helpful details..."/></label>
                     {serviceError && <p className="booking-error" role="alert">{serviceError}</p>}<button className="button button-blue service-booking-submit" type="submit" disabled={serviceSubmitting}>{serviceSubmitting ? "SENDING REQUEST..." : "SUBMIT BOOKING REQUEST"} <ArrowUpRight size={16}/></button>
                     <small className="booking-privacy">Your details are used to follow up about this service request.</small>
