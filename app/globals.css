@@ -171,3 +171,18 @@
 .admin-contact{display:flex;flex-wrap:wrap;gap:18px}.admin-contact a{font-size:11px;color:#1479d5}
 .admin-booking p,.admin-booking blockquote{font-size:11px;line-height:1.7;color:#637b8d;margin:12px 0 0}.admin-booking blockquote{border-left:2px solid #b8dced;padding-left:12px}
 @media(max-width:700px){.admin-header{padding:0 5%}.admin-login{padding:30px 24px;margin-top:7vh}.admin-dashboard{margin:35px auto;padding:0 15px}.admin-title{display:block}.admin-actions{margin-top:18px}.admin-booking{padding:18px}.admin-booking-top{display:block}.admin-booking-top span{display:block;margin-top:6px}}
+
+ 
+/* ---- Real 3D (three.js) ---- */
+.stage3d{position:absolute;inset:0;z-index:1;pointer-events:none}
+.stage3d canvas{display:block;width:100%;height:100%}
+.repair-label,.repair-status{z-index:6}
+
+/* ---- 3D tilt service cards ---- */
+.service-card{transform-style:preserve-3d;transition:background .3s,box-shadow .3s;will-change:transform}
+.service-card:hover{transform:none}
+.service-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),#4aaff026,transparent 65%)}
+.service-card:hover::after{opacity:1}
+.service-card-top,.service-card h3{transform:translateZ(22px)}
+.service-card p{transform:translateZ(10px)}
+@media (hover:none),(prefers-reduced-motion:reduce){.service-card::after{display:none}.service-card-top,.service-card h3,.service-card p{transform:none}}
