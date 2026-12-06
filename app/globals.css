@@ -50,3 +50,47 @@
 @keyframes modalFade{from{opacity:0}to{opacity:1}}@keyframes modalRise{from{opacity:0;transform:translateY(65px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes plumberPop{from{opacity:0;transform:translate(-50%,80px) rotateY(-18deg)}to{opacity:1;transform:translate(-50%,0) rotateY(-8deg)}}@keyframes panelPush{0%{transform:translate(-50%,-180px) rotateX(12deg);opacity:0}55%{transform:translate(-50%,8px) rotateX(0);opacity:1}75%{transform:translate(-50%,-7px)}100%{transform:translate(-50%,0) rotateX(0);opacity:1}}@keyframes pushLeft{0%{transform:rotate(-25deg)}55%{transform:rotate(-73deg)}100%{transform:rotate(-48deg)}}@keyframes pushRight{0%{transform:rotate(25deg)}55%{transform:rotate(73deg)}100%{transform:rotate(48deg)}}@keyframes sparkPop{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @media(max-width:700px){.service-modal-backdrop{padding:12px;align-items:center}.service-modal{grid-template-columns:1fr;max-height:94vh}.plumber-stage{min-height:330px}.plumber-character{transform:translateX(-50%) scale(.82);transform-origin:bottom center;bottom:30px}.push-panel{top:15px;width:200px;height:120px;padding:15px}.push-panel strong{font-size:23px}.service-modal-content{padding:32px 25px 30px}.service-modal-content h2{font-size:35px}.service-modal-content .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.service-modal-backdrop,.service-modal,.plumber-character,.push-panel,.plumber-arm,.plumber-spark{animation:none!important}.push-panel{transform:translate(-50%,0)}}
+
+/* In-popup service booking form */
+.service-booking-content{padding:42px 34px 34px;min-width:0}
+.service-booking-content h2{font-size:clamp(30px,3.2vw,42px);margin:13px 0 8px}
+.booking-intro{font-size:11px!important;line-height:1.6!important;margin:0 0 18px}
+.service-booking-form{display:grid;gap:10px}
+.service-booking-form label{display:block;min-width:0;font:9px 'DM Mono',monospace;letter-spacing:.02em;color:#567185}
+.service-booking-form input,.service-booking-form select,.service-booking-form textarea{display:block;width:100%;min-width:0;margin-top:6px;padding:10px 11px;border:1px solid #dce6ed;background:#fbfdfe;color:#183b52;border-radius:0;outline:none;font:11px 'DM Sans',sans-serif}
+.service-booking-form input:focus,.service-booking-form select:focus,.service-booking-form textarea:focus{border-color:#1479d5;box-shadow:0 0 0 3px #1479d51a}
+.service-booking-form input::placeholder,.service-booking-form textarea::placeholder{color:#a1b0ba}
+.service-booking-form select:disabled{opacity:1;color:#21445b;background:#eef6fb}
+.service-booking-form textarea{resize:vertical;min-height:65px}
+.booking-form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service-booking-submit{width:100%;margin-top:3px;padding:14px 12px}
+.booking-privacy{font:8px 'DM Mono',monospace;color:#91a2ad;text-align:center;line-height:1.5}
+.booking-success{text-align:center;position:relative;padding:4px 0 0}
+.success-plumber{height:215px;position:relative;width:100%;max-width:260px;margin:0 auto 8px;background:radial-gradient(ellipse at 50% 85%,#d9f0fc 0%,transparent 68%)}
+.success-plumber .plumber-shadow{bottom:4px}
+.success-plumber .plumber-character{bottom:7px;transform:translateX(-50%) scale(.66);transform-origin:bottom center;animation:happyBounce .8s cubic-bezier(.2,.9,.25,1.2) both}
+.plumber-happy .plumber-smile{width:22px;height:11px;left:22px;border-bottom-width:3px}
+.plumber-happy .arm-right{transform:rotate(-145deg);animation:thumbsUp .75s .25s ease-out both}
+.plumber-happy .arm-left{transform:rotate(48deg);animation:happyWave .8s .25s ease-out both}
+.plumber-happy .arm-right .plumber-glove:after{content:"";position:absolute;right:3px;top:-12px;width:10px;height:17px;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#d68b22,#ffcf68);transform:rotate(-12deg)}
+.success-check{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin:0 auto 13px;background:#e1f8ed;color:#159a65;box-shadow:0 0 0 7px #e1f8ed66}
+.booking-success .section-kicker{justify-content:center;font-size:8px}
+.booking-success h2{font-size:38px;margin:12px 0}
+.booking-success>p{max-width:330px;margin:0 auto;color:#6c8292;font-size:12px;line-height:1.8}
+.success-done{margin-top:22px;min-width:150px}
+.success-confetti i{position:absolute;font-style:normal;color:#2999d0;font-size:23px;animation:confettiFloat 2.2s ease-in-out infinite}
+.success-confetti i:nth-child(1){left:8%;top:25px}.success-confetti i:nth-child(2){right:9%;top:42px;animation-delay:.4s}.success-confetti i:nth-child(3){left:20%;top:100px;animation-delay:.8s}.success-confetti i:nth-child(4){right:20%;top:115px;animation-delay:1.2s}
+@keyframes happyBounce{0%{opacity:0;transform:translate(-50%,45px) scale(.5)}65%{transform:translate(-50%,-8px) scale(.7)}100%{opacity:1;transform:translate(-50%,0) scale(.66)}}
+@keyframes thumbsUp{0%{transform:rotate(45deg)}60%{transform:rotate(-160deg)}100%{transform:rotate(-145deg)}}
+@keyframes happyWave{0%{transform:rotate(-20deg)}50%{transform:rotate(70deg)}100%{transform:rotate(48deg)}}
+@keyframes confettiFloat{0%,100%{transform:translateY(0) rotate(0);opacity:.6}50%{transform:translateY(-13px) rotate(20deg);opacity:1}}
+@media(max-width:700px){
+ .service-booking-content{padding:28px 22px 25px}
+ .service-booking-content h2{font-size:32px}
+ .service-booking-form{gap:9px}
+ .service-booking-form input,.service-booking-form select,.service-booking-form textarea{padding:11px}
+ .booking-form-row{grid-template-columns:1fr 1fr;gap:8px}
+ .service-modal{max-height:96vh}
+ .plumber-stage{min-height:260px}
+}
+@media(max-width:390px){.booking-form-row{grid-template-columns:1fr}.service-booking-content{padding:24px 18px}}
