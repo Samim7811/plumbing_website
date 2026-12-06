@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -29,7 +29,7 @@ export default function Stage3D({ children, z = 7, fov = 40 }: { children: React
 }
 
 export function Emitter({ count, place, strength, speed = 0.6 }: {
-  count: number; speed?: number; strength?: React.MutableRefObject<number>;
+  count: number; speed?: number; strength?: MutableRefObject<number>;
   place: (k: number, i: number, d: THREE.Object3D) => void;
 }) {
   const ref = useRef<THREE.InstancedMesh>(null!);
