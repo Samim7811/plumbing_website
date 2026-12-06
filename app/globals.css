@@ -144,3 +144,30 @@
 @media(prefers-reduced-motion:reduce){.repair-scene *{animation:none!important}.repair-water-after{opacity:1}.repair-water-before,.repair-leak{opacity:0}}
 .booking-error{margin:0;padding:10px 12px;background:#fff1f0;border-left:3px solid #d94841;color:#a22c27;font-size:11px;line-height:1.5}
 .service-booking-submit:disabled{opacity:.65;cursor:wait}
+
+/* Private AquaFlow admin dashboard */
+.admin-page{min-height:100vh;background:#f3f7fa;color:#102b40;font-family:'DM Sans',sans-serif}
+.admin-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e0e9ef}
+.admin-brand{display:flex;align-items:center;gap:9px;font:800 16px Manrope;color:#0b2c46}.admin-brand svg{color:#1479d5}.admin-brand span{font:9px 'DM Mono';letter-spacing:.13em;color:#1479d5}
+.admin-header>a:last-child{font:9px 'DM Mono';letter-spacing:.1em;color:#1479d5}
+.admin-login{width:min(440px,calc(100% - 32px));margin:10vh auto;background:#fff;padding:42px;box-shadow:0 20px 70px #0a365012}
+.admin-lock{width:48px;height:48px;display:grid;place-items:center;background:#e6f4fc;color:#1479d5;border-radius:14px;margin-bottom:25px}
+.admin-kicker{font:9px 'DM Mono';letter-spacing:.13em;color:#668398}
+.admin-login h1,.admin-title h1{font:750 34px Manrope;letter-spacing:-.06em;color:#09263d;margin:12px 0 8px}
+.admin-login>p,.admin-title p{font-size:12px;color:#73899a;line-height:1.7}
+.admin-login form{margin-top:28px}.admin-login label{display:block;font:10px 'DM Mono';color:#567185}
+.admin-login input{display:block;width:100%;margin-top:8px;padding:14px;border:1px solid #d9e5ec;background:#fbfdfe;outline:none}
+.admin-login form button,.admin-actions button{margin-top:15px;border:0;background:#1479d5;color:#fff;padding:14px 18px;font:10px 'DM Mono';letter-spacing:.08em;cursor:pointer}
+.admin-login form button{width:100%}.admin-login button:disabled{opacity:.6}
+.admin-error{padding:11px 13px;background:#fff0ef;color:#a62e29;font-size:11px}
+.admin-dashboard{max-width:1100px;margin:55px auto;padding:0 24px}
+.admin-title{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:30px}
+.admin-actions{display:flex;gap:9px}.admin-actions button{display:flex;align-items:center;gap:7px;margin:0}.admin-actions button:last-child{background:#e7eef3;color:#24465c}
+.admin-empty{background:#fff;padding:40px;text-align:center;color:#728899;font-size:13px}
+.admin-booking-list{display:grid;gap:13px}
+.admin-booking{background:#fff;padding:22px 24px;border:1px solid #e5edf2;box-shadow:0 8px 25px #123b5508}
+.admin-booking-top{display:flex;justify-content:space-between;gap:15px}.admin-booking-top strong{font:700 16px Manrope;color:#0b2c46}.admin-booking-top span{font:9px 'DM Mono';color:#8295a3}
+.admin-service{display:inline-block;margin:12px 0;padding:6px 9px;background:#eaf6fd;color:#1479d5;font:9px 'DM Mono';letter-spacing:.06em}
+.admin-contact{display:flex;flex-wrap:wrap;gap:18px}.admin-contact a{font-size:11px;color:#1479d5}
+.admin-booking p,.admin-booking blockquote{font-size:11px;line-height:1.7;color:#637b8d;margin:12px 0 0}.admin-booking blockquote{border-left:2px solid #b8dced;padding-left:12px}
+@media(max-width:700px){.admin-header{padding:0 5%}.admin-login{padding:30px 24px;margin-top:7vh}.admin-dashboard{margin:35px auto;padding:0 15px}.admin-title{display:block}.admin-actions{margin-top:18px}.admin-booking{padding:18px}.admin-booking-top{display:block}.admin-booking-top span{display:block;margin-top:6px}}
