@@ -6,6 +6,7 @@ import { useCan3D } from "./components/useCan3D";
 
 const Hero3D = dynamic(() => import("./components/Hero3D"), { ssr: false });
 const RepairScene3D = dynamic(() => import("./components/RepairScene3D"), { ssr: false });
+const PlumberPush3D = dynamic(() => import("./components/PlumberPush3D"), { ssr: false });
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Droplets, Gauge, Hammer, Menu, Phone, ShieldCheck, Sparkles, Wrench, X, MapPin, Star, BadgeCheck, Waves } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -142,6 +143,7 @@ export default function Home() {
           <section className="service-modal" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
             <button className="service-modal-close" type="button" aria-label="Close service details" onClick={() => { setActiveService(null); setServiceSubmitted(false); }}><X size={20}/></button>
             <div className="plumber-stage" aria-hidden="true">
+              {can3D ? <PlumberPush3D /> : <>
               <div className="plumber-shadow"/>
               <div className="plumber-character">
                 <div className="plumber-helmet"><i/></div>
@@ -154,7 +156,7 @@ export default function Home() {
                 <div className="plumber-boot boot-left"/><div className="plumber-boot boot-right"/>
               </div>
               <div className="push-panel"><span className="panel-kicker">AQUAFLOW SERVICE</span><strong>LET’S FIX<br/>THAT FLOW.</strong><span className="panel-line"/></div>
-              <span className="plumber-spark spark-one">✦</span><span className="plumber-spark spark-two">✧</span>
+              <span className="plumber-spark spark-one">✦</span><span className="plumber-spark spark-two">✧</span></>}
             </div>
             <div className="service-modal-content service-booking-content">
               {serviceSubmitted ? (
