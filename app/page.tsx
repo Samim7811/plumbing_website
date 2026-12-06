@@ -23,6 +23,7 @@ const steps = [
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
+  const [activeService, setActiveService] = useState<(typeof services)[number] | null>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -103,9 +104,40 @@ export default function Home() {
 
       <section className="services section-pad" id="services">
         <div className="section-head reveal"><div><div className="section-kicker">02 / WHAT WE DO</div><h2>Solutions for every<br/><em>drop & detail.</em></h2></div><p>From routine maintenance to urgent repairs, we bring the right tools and the right attention to every job.</p></div>
-        <div className="service-grid">{services.map((service) => { const Icon = service.icon; return <a className="service-card reveal" href="#contact" key={service.number}><div className="service-card-top"><span>{service.number}</span><Icon size={25}/></div><h3>{service.title}</h3><p>{service.text}</p><span className="service-arrow"><ArrowUpRight size={17}/></span></a>; })}</div>
+        <div className="service-grid">{services.map((service) => { const Icon = service.icon; return <button type="button" className="service-card reveal" onClick={() => setActiveService(service)} key={service.number}><div className="service-card-top"><span>{service.number}</span><Icon size={25}/></div><h3>{service.title}</h3><p>{service.text}</p><span className="service-arrow"><ArrowUpRight size={17}/></span></button>; })}</div>
         <div className="services-foot"><span>NOT SURE WHAT YOU NEED?</span><a href="#contact">LET’S FIGURE IT OUT TOGETHER <ArrowRight size={15}/></a></div>
       </section>
+
+
+      {activeService && (
+        <div className="service-modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveService(null); }}>
+          <section className="service-modal" role="dialog" aria-modal="true" aria-labelledby="service-modal-title">
+            <button className="service-modal-close" type="button" aria-label="Close service details" onClick={() => setActiveService(null)}><X size={20}/></button>
+            <div className="plumber-stage" aria-hidden="true">
+              <div className="plumber-shadow"/>
+              <div className="plumber-character">
+                <div className="plumber-helmet"><i/></div>
+                <div className="plumber-head"><i className="plumber-eye eye-left"/><i className="plumber-eye eye-right"/><i className="plumber-smile"/></div>
+                <div className="plumber-neck"/>
+                <div className="plumber-body"><i className="overall-strap strap-left"/><i className="overall-strap strap-right"/><i className="overall-pocket"/><i className="plumber-belt"/><i className="tool-hammer"/></div>
+                <div className="plumber-arm arm-left"><i className="plumber-glove"/></div>
+                <div className="plumber-arm arm-right"><i className="plumber-glove"/></div>
+                <div className="plumber-leg leg-left"/><div className="plumber-leg leg-right"/>
+                <div className="plumber-boot boot-left"/><div className="plumber-boot boot-right"/>
+              </div>
+              <div className="push-panel"><span className="panel-kicker">AQUAFLOW SERVICE</span><strong>LET’S FIX<br/>THAT FLOW.</strong><span className="panel-line"/></div>
+              <span className="plumber-spark spark-one">✦</span><span className="plumber-spark spark-two">✧</span>
+            </div>
+            <div className="service-modal-content">
+              <span className="section-kicker">SERVICE {activeService.number} / AQUAFLOW EXPERTISE</span>
+              <h2 id="service-modal-title">{activeService.title}</h2>
+              <p>{activeService.text}</p>
+              <div className="service-modal-points"><span><Check size={15}/> Careful diagnosis</span><span><Check size={15}/> Clear upfront estimate</span><span><Check size={15}/> Quality workmanship</span></div>
+              <a className="button button-blue" href="#contact" onClick={() => setActiveService(null)}>REQUEST THIS SERVICE <ArrowUpRight size={16}/></a>
+            </div>
+          </section>
+        </div>
+      )}
 
       <section className="feature-band"><div className="feature-art"><div className="feature-pipe"><span/><span/><span/></div><div className="feature-waterline"/></div><div className="feature-copy reveal"><div className="section-kicker">THE AQUAFLOW DIFFERENCE</div><h2>Precision in the<br/>details. <em>Care in<br/>every visit.</em></h2><p>We respect your home, your schedule and your budget. Expect tidy workspaces, honest recommendations and a team that treats your property like its own.</p><a className="button button-light" href="#contact">LET’S TALK ABOUT YOUR PROJECT <ArrowUpRight size={15}/></a></div><div className="feature-index">AF / 014</div></section>
 
