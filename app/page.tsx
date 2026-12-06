@@ -25,6 +25,8 @@ export default function Home() {
   const [sent, setSent] = useState(false);
   const [activeService, setActiveService] = useState<(typeof services)[number] | null>(null);
   const [serviceSubmitted, setServiceSubmitted] = useState(false);
+  const [serviceSubmitting, setServiceSubmitting] = useState(false);
+  const [serviceError, setServiceError] = useState("");
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -157,7 +159,23 @@ export default function Home() {
                   <span className="section-kicker">SERVICE {activeService.number} / BOOK A PLUMBER</span>
                   <h2 id="service-modal-title">{activeService.title}</h2>
                   <p className="booking-intro">{activeService.text}</p>
-                  <form className="service-booking-form" onSubmit={(event) => { event.preventDefault(); setServiceSubmitted(true); }}>
+                  <form className="service-booking-form" onSubmit={async (event) => {
+                    event.preventDefault();
+                    setServiceSubmitting(true);
+                    setServiceError("");
+                    const form = event.currentTarget;
+                    const values = Object.fromEntries(new FormData(form).entries());
+                    try {
+                      const response = await fetch("/api/bookings", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(values) });
+                      const result = await response.json();
+                      if (!response.ok) throw new Error(result.error || "Unable to submit your request. Please try again.");
+                      setServiceSubmitted(true);
+                    } catch (error) {
+                      setServiceError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+                    } finally {
+                      setServiceSubmitting(false);
+                    }
+                  }}>
                     <label>Full name<input name="name" autoComplete="name" required placeholder="e.g. Alex Morgan"/></label>
                     <div className="booking-form-row">
                       <label>Email address<input name="email" type="email" autoComplete="email" required placeholder="alex@email.com"/></label>
@@ -170,7 +188,7 @@ export default function Home() {
                     </div>
                     <label>Selected service<select name="service" value={activeService.title} disabled><option value={activeService.title}>{activeService.title}</option></select></label>
                     <label>Tell us about the issue<textarea name="message" rows={3} placeholder="Describe the problem, preferred visit time, or any helpful details..."/></label>
-                    <button className="button button-blue service-booking-submit" type="submit">SUBMIT BOOKING REQUEST <ArrowUpRight size={16}/></button>
+                    {serviceError && <p className="booking-error" role="alert">{serviceError}</p>}<button className="button button-blue service-booking-submit" type="submit" disabled={serviceSubmitting}>{serviceSubmitting ? "SENDING REQUEST..." : "SUBMIT BOOKING REQUEST"} <ArrowUpRight size={16}/></button>
                     <small className="booking-privacy">Your details are used to follow up about this service request.</small>
                   </form>
                 </>
@@ -180,7 +198,27 @@ export default function Home() {
         </div>
       )}
 
-      <section className="feature-band"><div className="feature-art"><div className="feature-pipe"><span/><span/><span/></div><div className="feature-waterline"/></div><div className="feature-copy reveal"><div className="section-kicker">THE AQUAFLOW DIFFERENCE</div><h2>Precision in the<br/>details. <em>Care in<br/>every visit.</em></h2><p>We respect your home, your schedule and your budget. Expect tidy workspaces, honest recommendations and a team that treats your property like its own.</p><a className="button button-light" href="#contact">LET’S TALK ABOUT YOUR PROJECT <ArrowUpRight size={15}/></a></div><div className="feature-index">AF / 014</div></section>
+      <section className="feature-band"><div className="feature-art repair-scene" aria-label="Animated plumber repairing a leaking pipe and restoring water flow">
+          <div className="repair-scene-glow"/>
+          <div className="repair-label repair-label-top">LIVE REPAIR SIMULATION <span>●</span></div>
+          <div className="repair-pipe">
+            <div className="repair-pipe-vertical"/><div className="repair-pipe-joint"/>
+            <div className="repair-leak"><i/><i/><i/></div>
+            <div className="repair-water repair-water-before"/>
+            <div className="repair-valve"><i/><b/></div>
+            <div className="repair-water repair-water-after"><i/><i/><i/><i/></div>
+            <div className="repair-pipe-highlight"/>
+          </div>
+          <div className="repair-plumber">
+            <div className="repair-hardhat"/><div className="repair-person-head"><i/><i/><b/></div>
+            <div className="repair-person-body"><span/><span/></div>
+            <div className="repair-person-arm"><i/></div>
+            <div className="repair-tool"/>
+            <div className="repair-person-leg leg-a"/><div className="repair-person-leg leg-b"/>
+          </div>
+          <div className="repair-status"><span className="repair-status-dot"/><div><b>LEAK DETECTED</b><small>Technician is on the job</small></div><strong>FIXING</strong></div>
+          <div className="repair-label repair-label-bottom">PRESSURE RESTORED <span>✓</span></div>
+        </div><div className="feature-copy reveal"><div className="section-kicker">THE AQUAFLOW DIFFERENCE</div><h2>Precision in the<br/>details. <em>Care in<br/>every visit.</em></h2><p>We respect your home, your schedule and your budget. Expect tidy workspaces, honest recommendations and a team that treats your property like its own.</p><a className="button button-light" href="#contact">LET’S TALK ABOUT YOUR PROJECT <ArrowUpRight size={15}/></a></div><div className="feature-index">AF / 014</div></section>
 
       <section className="process section-pad" id="process"><div className="section-kicker reveal">03 / SIMPLE FROM START TO FINISH</div><div className="section-head"><h2 className="reveal">Three steps to<br/><em>peace of mind.</em></h2><p className="reveal">No confusing process. No guesswork. Just good people making your plumbing problems easier.</p></div><div className="steps">{steps.map(([n,t,d])=><div className="step reveal" key={n}><span className="step-number">{n}</span><div className="step-line"/><h3>{t}</h3><p>{d}</p></div>)}</div></section>
 
