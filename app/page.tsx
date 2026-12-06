@@ -1,0 +1,123 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Droplets, Gauge, Hammer, Menu, Phone, ShieldCheck, Sparkles, Wrench, X, MapPin, Star, BadgeCheck, Waves } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+const services = [
+  { icon: Droplets, number: "01", title: "Leak Detection", text: "Find hidden leaks fast with careful diagnostics before a small drip becomes a big repair." },
+  { icon: Wrench, number: "02", title: "Pipe Repair", text: "Reliable pipe repairs, replacements and upgrades built to last." },
+  { icon: Waves, number: "03", title: "Drain Cleaning", text: "Clear stubborn blockages and get your sinks, showers and drains flowing again." },
+  { icon: Gauge, number: "04", title: "Water Pressure", text: "Restore consistent water pressure and improve the performance of your system." },
+  { icon: Hammer, number: "05", title: "Bathroom Fitting", text: "Professional installation of taps, showers, toilets and modern fixtures." },
+  { icon: ShieldCheck, number: "06", title: "Emergency Repairs", text: "A responsive team ready to help when an unexpected plumbing issue hits." },
+];
+
+const steps = [
+  ["01", "Tell us what’s wrong", "Share a few details about the issue and where you need help."],
+  ["02", "Get a clear estimate", "We explain the recommended fix and pricing before work begins."],
+  ["03", "We make it flow", "Our technician arrives prepared and gets your water working again."],
+];
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const ctx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => {
+        gsap.fromTo(el, { y: 42, opacity: 0 }, {
+          y: 0, opacity: 1, duration: 0.85, ease: "power3.out",
+          scrollTrigger: { trigger: el, start: "top 88%", once: true }
+        });
+      });
+      gsap.to(".pipe-orbit", {
+        rotate: 360, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+      });
+      gsap.to(".hero-water", {
+        y: 100, scale: 1.12, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+      });
+      gsap.to(".pipe-main", {
+        rotateY: 24, rotateX: -10, scale: 1.06, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
+      });
+    });
+    return () => ctx.revert();
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  return (
+    <main>
+      <div className="topline"><span className="status-dot" /> AVAILABLE FOR BOOKINGS <span className="topline-sep">/</span> RESIDENTIAL & COMMERCIAL PLUMBING <a href="#contact">GET A FREE ESTIMATE <ArrowUpRight size={13} /></a></div>
+      <header className="header">
+        <a className="brand" href="#home" aria-label="AquaFlow home"><span className="brand-mark"><Droplets size={22} /></span><span>AQUA<span>FLOW</span><small>PLUMBING CO.</small></span></a>
+        <nav className={menuOpen ? "nav nav-open" : "nav"}>
+          <a href="#services" onClick={closeMenu}>Services</a><a href="#about" onClick={closeMenu}>About us</a><a href="#process" onClick={closeMenu}>How it works</a><a href="#reviews" onClick={closeMenu}>Reviews</a>
+          <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>Book a plumber <ArrowUpRight size={15}/></a>
+        </nav>
+        <div className="header-actions"><a className="phone-link" href="tel:+15551234567"><Phone size={15}/> +1 (555) 123-4567</a><a className="button button-dark header-cta" href="#contact">BOOK A SERVICE <ArrowUpRight size={15}/></a></div>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-grid" />
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="eyebrow-line"/> YOUR LOCAL FLOW EXPERTS <span className="eyebrow-pill">LICENSED & INSURED</span></div>
+          <h1>When water<br/>works, <em>life flows.</em></h1>
+          <p className="hero-lede">Thoughtful plumbing. Dependable people. From the first drip to the final fitting, we keep your space running smoothly.</p>
+          <div className="hero-buttons"><a className="button button-blue" href="#contact">SCHEDULE A SERVICE <ArrowUpRight size={16}/></a><a className="text-link" href="#services">EXPLORE SERVICES <ArrowRight size={16}/></a></div>
+          <div className="hero-proof"><div className="avatar-stack"><span>J</span><span>M</span><span>A</span><span>+</span></div><div><div className="stars">★★★★★</div><small>Trusted by homeowners & businesses</small></div></div>
+        </div>
+        <div className="hero-art" aria-label="Decorative three-dimensional plumbing pipe illustration">
+          <div className="art-glow"/>
+          <div className="art-label label-top"><span className="label-dot"/> PRECISION FITTINGS <b>01 / 03</b></div>
+          <div className="pipe-orbit orbit-one"/><div className="pipe-orbit orbit-two"/>
+          <div className="pipe-main">
+            <div className="pipe-vertical"><div className="pipe-ridge ridge-a"/><div className="pipe-ridge ridge-b"/><div className="pipe-highlight"/></div>
+            <div className="pipe-elbow"><div className="elbow-band"/><div className="elbow-shine"/></div>
+            <div className="pipe-horizontal"><div className="pipe-ridge ridge-c"/><div className="pipe-ridge ridge-d"/><div className="pipe-highlight"/></div>
+            <div className="pipe-joint"><span/><span/><span/></div>
+            <div className="pipe-end"/>
+            <div className="water-stream"><i/><i/><i/><i/></div>
+          </div>
+          <div className="hero-water"><div className="water-ring ring-a"/><div className="water-ring ring-b"/><div className="water-drop drop-a"/><div className="water-drop drop-b"/><div className="water-drop drop-c"/></div>
+          <div className="art-spec spec-one"><span>01</span><div><b>Engineered connections</b><small>Secure. Sealed. Reliable.</small></div></div>
+          <div className="art-spec spec-two"><span><Droplets size={17}/></span><div><b>Better water flow</b><small>Made for everyday living.</small></div></div>
+          <div className="art-label label-bottom">BUILT AROUND YOUR FLOW <span>✳</span></div>
+        </div>
+        <div className="hero-bottom"><span>SCROLL TO EXPLORE <ChevronDown size={14}/></span><span>01 — QUALITY IN EVERY CONNECTION</span><span>EST. 2014</span></div>
+      </section>
+
+      <section className="trust-strip"><div><ShieldCheck/><span><b>Licensed & insured</b><small>Professional standards</small></span></div><div><Clock3/><span><b>On-time service</b><small>Your time matters</small></span></div><div><BadgeCheck/><span><b>Upfront estimates</b><small>No surprise costs</small></span></div><div><Star/><span><b>Quality guaranteed</b><small>Work done with care</small></span></div></section>
+
+      <section className="intro section-pad" id="about">
+        <div className="section-kicker reveal">01 / A BETTER KIND OF PLUMBING</div>
+        <div className="intro-layout"><h2 className="reveal">Good plumbing<br/>is <em>invisible.</em><br/>Great service isn’t.</h2><div className="intro-copy reveal"><p>At AquaFlow, we believe the best plumbing service is the kind you don’t have to think twice about. Clear communication, careful workmanship and solutions that stand the test of time.</p><a className="under-link" href="#contact">MEET YOUR PLUMBING PARTNER <ArrowUpRight size={15}/></a></div></div>
+        <div className="intro-image reveal"><div className="intro-image-grid"/><div className="intro-quote"><Sparkles size={18}/><p>“We don’t just fix pipes.<br/>We bring peace of mind.”</p><small>THE AQUAFLOW PROMISE</small></div><div className="intro-image-caption">DETAILS MATTER. EVERY CONNECTION COUNTS.</div></div>
+      </section>
+
+      <section className="services section-pad" id="services">
+        <div className="section-head reveal"><div><div className="section-kicker">02 / WHAT WE DO</div><h2>Solutions for every<br/><em>drop & detail.</em></h2></div><p>From routine maintenance to urgent repairs, we bring the right tools and the right attention to every job.</p></div>
+        <div className="service-grid">{services.map((service) => { const Icon = service.icon; return <a className="service-card reveal" href="#contact" key={service.number}><div className="service-card-top"><span>{service.number}</span><Icon size={25}/></div><h3>{service.title}</h3><p>{service.text}</p><span className="service-arrow"><ArrowUpRight size={17}/></span></a>; })}</div>
+        <div className="services-foot"><span>NOT SURE WHAT YOU NEED?</span><a href="#contact">LET’S FIGURE IT OUT TOGETHER <ArrowRight size={15}/></a></div>
+      </section>
+
+      <section className="feature-band"><div className="feature-art"><div className="feature-pipe"><span/><span/><span/></div><div className="feature-waterline"/></div><div className="feature-copy reveal"><div className="section-kicker">THE AQUAFLOW DIFFERENCE</div><h2>Precision in the<br/>details. <em>Care in<br/>every visit.</em></h2><p>We respect your home, your schedule and your budget. Expect tidy workspaces, honest recommendations and a team that treats your property like its own.</p><a className="button button-light" href="#contact">LET’S TALK ABOUT YOUR PROJECT <ArrowUpRight size={15}/></a></div><div className="feature-index">AF / 014</div></section>
+
+      <section className="process section-pad" id="process"><div className="section-kicker reveal">03 / SIMPLE FROM START TO FINISH</div><div className="section-head"><h2 className="reveal">Three steps to<br/><em>peace of mind.</em></h2><p className="reveal">No confusing process. No guesswork. Just good people making your plumbing problems easier.</p></div><div className="steps">{steps.map(([n,t,d])=><div className="step reveal" key={n}><span className="step-number">{n}</span><div className="step-line"/><h3>{t}</h3><p>{d}</p></div>)}</div></section>
+
+      <section className="testimonial section-pad" id="reviews"><div className="testimonial-mark">“</div><div className="section-kicker">04 / KIND WORDS, REAL TRUST</div><h2 className="reveal">Service that leaves<br/>a <em>good impression.</em></h2><div className="review-card reveal"><div className="stars">★★★★★</div><blockquote>“The whole experience was refreshingly easy. They explained the issue, arrived when they said they would and left everything spotless. Exactly the kind of service you hope to find.”</blockquote><div className="review-author"><div className="review-avatar">SC</div><div><b>Sarah C.</b><small>HOMEOWNER · CUSTOMER REVIEW</small></div><span>VERIFIED CLIENT</span></div></div></section>
+
+      <section className="contact section-pad" id="contact"><div className="contact-left"><div className="section-kicker">05 / LET’S GET THINGS FLOWING</div><h2>Tell us what<br/>needs <em>fixing.</em></h2><p>Send us a few details and our team will get back to you to discuss the next step.</p><div className="contact-detail"><Phone size={17}/><div><small>GIVE US A CALL</small><a href="tel:+15551234567">+1 (555) 123-4567</a></div></div><div className="contact-detail"><MapPin size={17}/><div><small>WHERE WE WORK</small><span>Your city & surrounding areas</span></div></div></div>
+        <form className="contact-form" onSubmit={(e)=>{e.preventDefault();setSent(true);}}>{sent ? <div className="form-success"><div><Check size={28}/></div><h3>Thanks for reaching out.</h3><p>Your demo request has been noted. Connect this form to your email or CRM before going live.</p><button type="button" className="under-link" onClick={()=>setSent(false)}>SEND ANOTHER MESSAGE</button></div> : <><div className="form-title"><b>REQUEST A CALLBACK</b><span>WE’LL BE IN TOUCH</span></div><label>Your name<input required placeholder="e.g. Alex Morgan"/></label><div className="form-row"><label>Email address<input required type="email" placeholder="alex@email.com"/></label><label>Phone number<input required type="tel" placeholder="+1 555 000 0000"/></label></div><label>What can we help with?<select defaultValue=""><option value="" disabled>Select a service</option>{services.map(s=><option key={s.number}>{s.title}</option>)}<option>Something else</option></select></label><label>Tell us a little more<textarea rows={3} placeholder="Describe the issue or project..."/></label><button className="button button-blue form-submit" type="submit">SEND SERVICE REQUEST <ArrowUpRight size={16}/></button><small className="form-note">By submitting, you agree to be contacted about your enquiry.</small></>}</form>
+      </section>
+
+      <footer className="footer"><div className="footer-main"><a className="brand brand-footer" href="#home"><span className="brand-mark"><Droplets size={22}/></span><span>AQUA<span>FLOW</span><small>PLUMBING CO.</small></span></a><p>Better flow. Better living.<br/>Professional plumbing with a personal touch.</p><a className="footer-top" href="#home">BACK TO TOP ↑</a></div><div className="footer-bottom"><span>© 2026 AQUAFLOW PLUMBING CO. ALL RIGHTS RESERVED.</span><span>BUILT ON TRUST. DESIGNED TO FLOW.</span><span>PRIVACY · TERMS</span></div></footer>
+    </main>
+  );
+}
