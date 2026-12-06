@@ -94,3 +94,53 @@
  .plumber-stage{min-height:260px}
 }
 @media(max-width:390px){.booking-form-row{grid-template-columns:1fr}.service-booking-content{padding:24px 18px}}
+
+/* Cinematic pipe repair animation */
+.repair-scene{min-height:550px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#14527b 0%,#0a2e4b 48%,#061b2d 100%)}
+.repair-scene:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#9edfff0d 1px,transparent 1px),linear-gradient(90deg,#9edfff0d 1px,transparent 1px);background-size:38px 38px}
+.repair-scene-glow{position:absolute;width:420px;height:420px;border-radius:50%;left:50%;top:47%;transform:translate(-50%,-50%);background:radial-gradient(circle,#42b9ef26,transparent 68%);filter:blur(8px)}
+.repair-label{position:absolute;z-index:6;font:9px 'DM Mono',monospace;letter-spacing:.13em;color:#9ccce5}.repair-label span{color:#65d7b3;margin-left:8px}.repair-label-top{top:34px;left:9%}.repair-label-bottom{bottom:32px;right:9%;color:#c5e9f8}
+.repair-pipe{position:absolute;z-index:2;left:50%;top:43%;width:340px;height:250px;transform:translate(-50%,-50%) rotate(-7deg);filter:drop-shadow(15px 22px 12px #0007)}
+.repair-pipe-vertical{position:absolute;left:95px;top:0;width:65px;height:250px;border-radius:13px;background:linear-gradient(90deg,#617e91,#f5fdff 22%,#9ab9cb 48%,#e9f8ff 70%,#506e83);box-shadow:inset 0 0 0 3px #ffffff55}
+.repair-pipe-joint{position:absolute;left:77px;top:94px;width:100px;height:64px;border-radius:13px;background:linear-gradient(180deg,#f2fbff,#769caf 38%,#d8edf7 68%,#4e6d81);border:5px solid #9bb8c8}
+.repair-pipe-joint:after{content:"";position:absolute;left:40px;top:-7px;width:12px;height:68px;background:linear-gradient(90deg,#5c788b,#f5ffff,#6e899b)}
+.repair-pipe-highlight{position:absolute;left:111px;top:12px;width:7px;height:220px;background:#fff9;border-radius:9px;filter:blur(2px)}
+.repair-leak{position:absolute;z-index:4;left:163px;top:130px;width:50px;height:65px}
+.repair-leak i{position:absolute;top:0;width:9px;height:16px;border-radius:80% 20% 70% 45%;background:linear-gradient(140deg,#fff,#3ab7f2);animation:leakDrop .85s infinite ease-in}
+.repair-leak i:nth-child(2){left:17px;animation-delay:.27s}.repair-leak i:nth-child(3){left:34px;animation-delay:.54s}
+.repair-water{position:absolute;left:183px;top:174px;width:9px;height:90px;border-radius:9px;background:linear-gradient(#78d9ff,#dff8ff);filter:drop-shadow(0 0 8px #55caff);opacity:.9}
+.repair-water-before{animation:waterCut 5.5s 1.4s forwards}
+.repair-water-after{left:183px;top:174px;height:90px;opacity:0;animation:waterRestore 5.5s 1.4s forwards}
+.repair-water i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;left:2px;animation:flowDot .55s infinite linear}
+.repair-water i:nth-child(2){animation-delay:.14s}.repair-water i:nth-child(3){animation-delay:.28s}.repair-water i:nth-child(4){animation-delay:.42s}
+.repair-valve{position:absolute;left:145px;top:100px;width:45px;height:45px;border:8px solid #e9f7ff;border-radius:50%;background:#1d80b5;box-shadow:0 0 0 5px #547e95}
+.repair-valve:before,.repair-valve:after{content:"";position:absolute;left:11px;top:-17px;width:8px;height:25px;background:#d7edf8;border-radius:4px}.repair-valve:after{transform:rotate(90deg)}
+.repair-valve i{position:absolute;left:11px;top:11px;width:8px;height:8px;background:#eafaff;border-radius:50%}
+.repair-valve b{position:absolute;left:12px;top:-26px;width:7px;height:25px;background:#f4c45c;border-radius:4px;transform-origin:bottom;animation:valveTurn 1.3s 1.5s ease-in-out both}
+.repair-plumber{position:absolute;z-index:5;left:58%;bottom:76px;width:145px;height:250px;animation:techEnter 1.2s .25s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(10px 14px 10px #0005)}
+.repair-hardhat{position:absolute;left:42px;top:9px;width:61px;height:23px;border-radius:40px 40px 7px 7px;background:linear-gradient(100deg,#d88a16,#ffdb6d,#b96b0a);box-shadow:0 4px #a96510}
+.repair-person-head{position:absolute;left:50px;top:27px;width:46px;height:49px;border-radius:42%;background:linear-gradient(90deg,#a9603d,#f0b17d,#a55b3b)}
+.repair-person-head i{position:absolute;top:21px;width:4px;height:5px;border-radius:50%;background:#17334a}.repair-person-head i:first-child{left:11px}.repair-person-head i:nth-child(2){right:11px}.repair-person-head b{position:absolute;left:17px;bottom:7px;width:13px;height:6px;border-bottom:2px solid #713c2d;border-radius:50%}
+.repair-person-body{position:absolute;left:30px;top:75px;width:84px;height:94px;border-radius:18px 18px 10px 10px;background:linear-gradient(90deg,#0c3658,#2879a9 48%,#0a2e4c)}
+.repair-person-body span{position:absolute;top:0;width:10px;height:45px;background:#efbd4f;border-radius:4px}.repair-person-body span:first-child{left:14px;transform:rotate(-8deg)}.repair-person-body span:last-child{right:14px;transform:rotate(8deg)}
+.repair-person-arm{position:absolute;left:98px;top:88px;width:20px;height:78px;border-radius:15px;background:linear-gradient(90deg,#103b60,#2c7cac);transform:rotate(-55deg);transform-origin:top;animation:repairReach 1.2s 1.1s ease-in-out both}
+.repair-person-arm i{position:absolute;bottom:-4px;left:-4px;width:28px;height:19px;border-radius:12px;background:#e8b64e}
+.repair-tool{position:absolute;left:128px;top:143px;width:6px;height:50px;border-radius:4px;background:#b6d0dd;transform:rotate(-50deg);transform-origin:top;animation:wrenchTurn 1.3s 1.5s ease-in-out both}
+.repair-tool:before{content:"";position:absolute;top:-3px;left:-8px;width:21px;height:8px;border-radius:4px;background:#e3f3fa}
+.repair-person-leg{position:absolute;top:160px;width:29px;height:63px;background:linear-gradient(90deg,#153e60,#2b7095);border-radius:6px}.leg-a{left:42px;transform:rotate(5deg)}.leg-b{right:40px;transform:rotate(-5deg)}
+.repair-status{position:absolute;z-index:8;left:8%;bottom:80px;display:flex;align-items:center;gap:10px;padding:12px 14px;background:#ffffffed;box-shadow:0 12px 30px #001c3044;color:#153b54}
+.repair-status-dot{width:8px;height:8px;border-radius:50%;background:#f1a73c;box-shadow:0 0 0 4px #f1a73c22;animation:statusPulse 1.2s infinite}
+.repair-status b,.repair-status small{display:block}.repair-status b{font:9px 'DM Mono';letter-spacing:.06em}.repair-status small{font-size:9px;color:#6c8292;margin-top:4px}.repair-status strong{font:8px 'DM Mono';letter-spacing:.08em;color:#1686bd;margin-left:8px}
+@keyframes leakDrop{0%{transform:translateY(0) scale(.9);opacity:0}15%{opacity:1}100%{transform:translateY(65px) scale(.7);opacity:0}}
+@keyframes waterCut{0%,55%{opacity:.9;transform:scaleY(1);transform-origin:top}70%,100%{opacity:0;transform:scaleY(.1);transform-origin:top}}
+@keyframes waterRestore{0%,67%{opacity:0;transform:scaleY(.1);transform-origin:top}82%,100%{opacity:.9;transform:scaleY(1);transform-origin:top}}
+@keyframes flowDot{to{transform:translateY(84px);opacity:0}}
+@keyframes valveTurn{0%,20%{transform:rotate(0)}80%,100%{transform:rotate(240deg)}}
+@keyframes techEnter{from{opacity:0;transform:translate(90px,25px) scale(.9)}to{opacity:1;transform:translate(0,0) scale(1)}}
+@keyframes repairReach{0%,25%{transform:rotate(-35deg)}70%,100%{transform:rotate(-75deg)}}
+@keyframes wrenchTurn{0%,25%{transform:rotate(-50deg)}70%,100%{transform:rotate(35deg)}}
+@keyframes statusPulse{50%{box-shadow:0 0 0 7px #f1a73c16}}
+@media(max-width:760px){.repair-scene{min-height:390px}.repair-pipe{transform:translate(-50%,-50%) scale(.78) rotate(-7deg)}.repair-plumber{left:55%;bottom:58px;transform:scale(.82);transform-origin:bottom center}.repair-status{left:5%;bottom:55px;padding:9px}.repair-label-top{top:22px}.repair-label-bottom{bottom:20px}}
+@media(prefers-reduced-motion:reduce){.repair-scene *{animation:none!important}.repair-water-after{opacity:1}.repair-water-before,.repair-leak{opacity:0}}
+.booking-error{margin:0;padding:10px 12px;background:#fff1f0;border-left:3px solid #d94841;color:#a22c27;font-size:11px;line-height:1.5}
+.service-booking-submit:disabled{opacity:.65;cursor:wait}
