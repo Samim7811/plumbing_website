@@ -26,3 +26,15 @@ Import this GitHub repository into Vercel. Keep the framework preset as Next.js 
 - Confirm licensing and insurance before claiming the company is licensed and insured.
 
 The hero pipe artwork is made with CSS 3D styling and animated on scroll. No external 3D model is required.
+
+
+## Supabase booking requests
+1. Create a Supabase project.
+2. Open the Supabase SQL Editor and run `supabase/schema.sql`.
+3. Copy the Project URL and anon/public key from Project Settings → API.
+4. Add them to Vercel → Project → Settings → Environment Variables using the names in `.env.example`.
+5. Redeploy the Vercel project.
+
+Bookings submitted from the service popup are inserted into `public.plumbing_bookings`. Public visitors can insert requests but cannot read booking records. Review requests from the Supabase Table Editor or build a protected admin area before giving staff access.
+
+The animated repair scene is a CSS 3D-style illustration: a plumber approaches a leaking pipe, turns the valve with a wrench, the leak stops and clean water flow resumes. It is a visual animation, not a real-world simulation.
