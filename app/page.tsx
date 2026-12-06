@@ -59,6 +59,22 @@ export default function Home() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (hover: none)").matches) return;
+    const cleanups = Array.from(document.querySelectorAll<HTMLElement>(".service-card")).map((card) => {
+      const move = (e: PointerEvent) => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        gsap.to(card, { rotateX: (0.5 - py) * 12, rotateY: (px - 0.5) * 14, transformPerspective: 900, duration: 0.35, ease: "power2.out", overwrite: "auto" });
+        card.style.setProperty("--mx", `${px * 100}%`); card.style.setProperty("--my", `${py * 100}%`);
+      };
+      const leave = () => gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.6, ease: "power3.out", overwrite: "auto" });
+      card.addEventListener("pointermove", move); card.addEventListener("pointerleave", leave);
+      return () => { card.removeEventListener("pointermove", move); card.removeEventListener("pointerleave", leave); };
+    });
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
   return (
@@ -84,9 +100,10 @@ export default function Home() {
           <div className="hero-proof"><div className="avatar-stack"><span>J</span><span>M</span><span>A</span><span>+</span></div><div><div className="stars">★★★★★</div><small>Trusted by homeowners & businesses</small></div></div>
         </div>
         <div className="hero-art" aria-label="Decorative three-dimensional plumbing pipe illustration">
-          {can3D ? <Hero3D /> : <>
+          {can3D && <Hero3D />}
           <div className="art-glow"/>
           <div className="art-label label-top"><span className="label-dot"/> PRECISION FITTINGS <b>01 / 03</b></div>
+          {!can3D && <>
           <div className="pipe-orbit orbit-one"/><div className="pipe-orbit orbit-two"/>
           <div className="pipe-main">
             <div className="pipe-vertical"><div className="pipe-ridge ridge-a"/><div className="pipe-ridge ridge-b"/><div className="pipe-highlight"/></div>
@@ -96,11 +113,11 @@ export default function Home() {
             <div className="pipe-end"/>
             <div className="water-stream"><i/><i/><i/><i/></div>
           </div>
+          </>}
           <div className="hero-water"><div className="water-ring ring-a"/><div className="water-ring ring-b"/><div className="water-drop drop-a"/><div className="water-drop drop-b"/><div className="water-drop drop-c"/></div>
           <div className="art-spec spec-one"><span>01</span><div><b>Engineered connections</b><small>Secure. Sealed. Reliable.</small></div></div>
           <div className="art-spec spec-two"><span><Droplets size={17}/></span><div><b>Better water flow</b><small>Made for everyday living.</small></div></div>
           <div className="art-label label-bottom">BUILT AROUND YOUR FLOW <span>✳</span></div>
-          </>}
         </div>
         <div className="hero-bottom"><span>SCROLL TO EXPLORE <ChevronDown size={14}/></span><span>01 — QUALITY IN EVERY CONNECTION</span><span>EST. 2014</span></div>
       </section>
@@ -207,9 +224,10 @@ export default function Home() {
       )}
 
       <section className="feature-band"><div className="feature-art repair-scene" aria-label="Animated plumber repairing a leaking pipe and restoring water flow">
-          {can3D ? <RepairScene3D /> : <>
+          {can3D && <RepairScene3D />}
           <div className="repair-scene-glow"/>
           <div className="repair-label repair-label-top">LIVE REPAIR SIMULATION <span>●</span></div>
+          {!can3D && <>
           <div className="repair-pipe">
             <div className="repair-pipe-vertical"/><div className="repair-pipe-joint"/>
             <div className="repair-leak"><i/><i/><i/></div>
@@ -225,9 +243,9 @@ export default function Home() {
             <div className="repair-tool"/>
             <div className="repair-person-leg leg-a"/><div className="repair-person-leg leg-b"/>
           </div>
+          </>}
           <div className="repair-status"><span className="repair-status-dot"/><div><b>LEAK DETECTED</b><small>Technician is on the job</small></div><strong>FIXING</strong></div>
           <div className="repair-label repair-label-bottom">PRESSURE RESTORED <span>✓</span></div>
-          </>}
         </div><div className="feature-copy reveal"><div className="section-kicker">THE AQUAFLOW DIFFERENCE</div><h2>Precision in the<br/>details. <em>Care in<br/>every visit.</em></h2><p>We respect your home, your schedule and your budget. Expect tidy workspaces, honest recommendations and a team that treats your property like its own.</p><a className="button button-light" href="#contact">LET’S TALK ABOUT YOUR PROJECT <ArrowUpRight size={15}/></a></div><div className="feature-index">AF / 014</div></section>
 
       <section className="process section-pad" id="process"><div className="section-kicker reveal">03 / SIMPLE FROM START TO FINISH</div><div className="section-head"><h2 className="reveal">Three steps to<br/><em>peace of mind.</em></h2><p className="reveal">No confusing process. No guesswork. Just good people making your plumbing problems easier.</p></div><div className="steps">{steps.map(([n,t,d])=><div className="step reveal" key={n}><span className="step-number">{n}</span><div className="step-line"/><h3>{t}</h3><p>{d}</p></div>)}</div></section>

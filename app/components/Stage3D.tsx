@@ -35,10 +35,10 @@ export function Emitter({ count, place, strength, speed = 0.6 }: {
   const ref = useRef<THREE.InstancedMesh>(null!);
   const dummy = useMemo(() => new THREE.Object3D(), []);
   return (
-    <EmitterFrame refMesh={ref} count={count} place={place} strength={strength} speed={speed} dummy={dummy} scale={scale} />
+    <EmitterFrame refMesh={ref} count={count} place={place} strength={strength} speed={speed} dummy={dummy} />
   );
 }
-function EmitterFrame({ refMesh, count, place, strength, speed, dummy, scale }: any) {
+function EmitterFrame({ refMesh, count, place, strength, speed, dummy }: any) {
   useFrame(({ clock }: { clock: THREE.Clock }) => {
     for (let i = 0; i < count; i++) {
       const k = (clock.elapsedTime * speed + i / count) % 1;
