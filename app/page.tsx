@@ -7,7 +7,7 @@ import { useCan3D } from "./components/useCan3D";
 const Hero3D = dynamic(() => import("./components/Hero3D"), { ssr: false });
 const RepairScene3D = dynamic(() => import("./components/RepairScene3D"), { ssr: false });
 const PlumberPush3D = dynamic(() => import("./components/PlumberPush3D"), { ssr: false });
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Droplets, Gauge, Hammer, Menu, Phone, ShieldCheck, Sparkles, Wrench, X, MapPin, Star, BadgeCheck, Waves } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock3, Droplets, Gauge, Hammer, Menu, Phone, ShieldCheck, Sparkles, Zap, Wrench, X, MapPin, Star, BadgeCheck, Waves } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
