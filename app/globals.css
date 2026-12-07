@@ -219,3 +219,26 @@ button,
 .admin-actions button {
   border-radius: 8px;
 }
+
+/* Service cards: clearer pale-blue surfaces with a gentle highlighted hover */
+.service-grid {
+  gap: 14px;
+  border: 0;
+}
+.service-card {
+  background: linear-gradient(145deg, #f0f8ff 0%, #e8f4fd 100%);
+  border: 1px solid #c9e3f5;
+  border-radius: 12px;
+  box-shadow: 0 5px 16px rgba(20, 121, 213, 0.07);
+  transition: background .25s ease, border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+}
+.service-card:hover {
+  background: linear-gradient(145deg, #e4f3ff 0%, #d9edfc 100%);
+  border-color: #8fc9ee;
+  box-shadow: 0 14px 30px rgba(20, 121, 213, 0.16), 0 0 0 3px rgba(20, 121, 213, 0.05);
+  transform: translateY(-4px);
+}
+.service-card-top svg,
+.service-arrow {
+  color: #0879c9;
+}
