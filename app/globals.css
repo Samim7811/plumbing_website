@@ -188,3 +188,34 @@
 @media (hover:none),(prefers-reduced-motion:reduce){.service-card::after{display:none}.service-card-top,.service-card h3,.service-card p{transform:none}}
 
 .art-label{z-index:3}
+
+/* Consistent soft rounded corners for every card, panel, form control and button */
+button,
+.button,
+.button-dark,
+.button-blue,
+.button-light,
+.header-cta,
+.nav-mobile-cta,
+.service-card,
+.review-card,
+.contact-form,
+.art-spec,
+.push-panel,
+.service-modal,
+.service-booking-content,
+.admin-login,
+.admin-booking,
+.admin-empty,
+.admin-lock,
+.repair-status,
+.contact-form input,
+.contact-form select,
+.contact-form textarea,
+.service-booking-form input,
+.service-booking-form select,
+.service-booking-form textarea,
+.admin-login input,
+.admin-actions button {
+  border-radius: 8px;
+}
