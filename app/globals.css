@@ -459,3 +459,99 @@ button,
   .promise-points span { font-size:7px; padding:9px; }
   .intro-image-caption { right:18px !important; bottom:13px !important; font-size:7px !important; }
 }
+
+/* Site-wide premium card interaction system */
+:root { --card-motion-ease: cubic-bezier(.2,.8,.2,1); }
+.service-card,
+.review-card,
+.intro-photo,
+.promise-points span,
+.feature-band,
+.service-modal,
+.service-booking-content,
+.step {
+  transform-style: preserve-3d;
+  transition:
+    transform .42s var(--card-motion-ease),
+    box-shadow .42s var(--card-motion-ease),
+    border-color .32s ease,
+    background-color .32s ease,
+    filter .32s ease;
+  will-change: transform;
+}
+.service-card,
+.review-card,
+.intro-photo,
+.feature-band,
+.service-modal,
+.service-booking-content,
+.step {
+  position: relative;
+}
+.service-card:hover,
+.service-card:focus-within {
+  transform: perspective(900px) translateY(-11px) rotateX(2deg) scale(1.018) !important;
+  border-color: #69b9ed !important;
+  box-shadow: 0 22px 42px rgba(10,105,175,.18), 0 0 0 4px rgba(42,153,222,.08), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  z-index: 3;
+}
+.review-card:hover,
+.review-card:focus-within {
+  transform: perspective(900px) translateY(-9px) rotateX(1.5deg) scale(1.015);
+  border-color: rgba(44,151,215,.55);
+  box-shadow: 0 20px 38px rgba(7,61,99,.14), 0 0 0 3px rgba(42,153,222,.07);
+  z-index: 2;
+}
+.intro-photo:hover {
+  transform: translateY(-7px) scale(1.025);
+  border-color: #8de5ff;
+  box-shadow: 0 22px 42px rgba(0,20,40,.38), 0 0 0 4px rgba(111,220,255,.14);
+  z-index: 4;
+}
+.intro-photo:hover img { transform: scale(1.09) !important; }
+.promise-points span:hover {
+  transform: translateY(-5px) scale(1.045);
+  background: rgba(77,195,245,.18);
+  border-color: #83e3ff;
+  box-shadow: 0 10px 24px rgba(0,20,40,.18), 0 0 18px rgba(100,218,255,.2);
+}
+.feature-band:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 42px rgba(5,50,85,.15);
+}
+.step:hover {
+  transform: translateY(-6px);
+}
+.service-card::before,
+.review-card::before,
+.feature-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(115deg, transparent 15%, rgba(255,255,255,.34) 48%, transparent 78%);
+  transform: translateX(-35%);
+  transition: opacity .3s ease, transform .65s var(--card-motion-ease);
+}
+.service-card:hover::before,
+.review-card:hover::before,
+.feature-band:hover::before {
+  opacity: 1;
+  transform: translateX(35%);
+}
+@media (hover: none) {
+  .service-card:hover,.review-card:hover,.intro-photo:hover,.feature-band:hover,.step:hover {
+    transform: none !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card,.review-card,.intro-photo,.promise-points span,.feature-band,.service-modal,.service-booking-content,.step {
+    transition: none !important;
+    will-change: auto;
+  }
+  .service-card:hover,.review-card:hover,.intro-photo:hover,.promise-points span:hover,.feature-band:hover,.step:hover {
+    transform: none !important;
+  }
+}
