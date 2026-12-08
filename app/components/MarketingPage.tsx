@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Droplets, Phone, ShieldCheck, Clock3, Wrench, MapPin, Star } from "lucide-react";
 import SiteHeader from "./SiteHeader";
 
-const content = {
+type PageKey = "services" | "areas" | "work" | "guides" | "reviews" | "about" | "contact";
+const content: Record<PageKey, { eyebrow: string; title: string; intro: string; cards: [string, string][] }> = {
   services: { eyebrow:"PLUMBING SERVICES", title:"The right fix. The right way.", intro:"From everyday leaks to urgent plumbing problems, explore practical services for your home or business.", cards:[["Leak Detection","Find hidden leaks and prevent water damage."],["Pipe Repair & Replacement","Repair damaged pipes, fittings and connections."],["Drain Cleaning","Clear blocked sinks, showers and drains."],["Water Heater Service","Troubleshoot, repair and replace water heaters."],["Bathroom Plumbing","Toilets, showers, faucets and fixtures."],["Emergency Plumbing","Get in touch for urgent plumbing support."],["Sewer Line Services","Investigate sewer line issues and repairs."],["Kitchen Plumbing","Sinks, faucets, disposals and water lines."]] },
   areas: { eyebrow:"SERVICE AREAS", title:"Local service across your area.", intro:"AquaFlow serves homes and businesses in the locations listed below. Replace these sample areas with the company’s confirmed coverage before launch.", cards:[["Central [City]","Residential and commercial plumbing."],["North [City]","Repairs, maintenance and installations."],["South [City]","Drain, pipe and fixture services."],["Nearby ZIP Codes","Contact us to confirm availability."]] },
   work: { eyebrow:"OUR WORK", title:"Careful work. Cleaner finishes.", intro:"A look at common plumbing repair and installation work. Add genuine project photos and customer-approved case studies before publishing.", cards:[["Under-sink pipe repair","Repairing drain traps and pipe connections."],["Leak and fitting repair","Finding and fixing leaking joints."],["Drain connection service","Maintaining waste pipes and drain lines."],["Fixture installation","Installing and replacing plumbing fixtures."]] },
@@ -12,7 +13,7 @@ const content = {
   contact: { eyebrow:"CONTACT AQUAFLOW", title:"Let’s get things flowing.", intro:"Tell us what needs attention. The team can follow up to discuss the issue and confirm service availability.", cards:[["Call the team","+1 (555) 123-4567 — replace with the real business number."],["Service location","Your City and surrounding areas — update before launch."],["Request a service","Use the enquiry form to share your details and plumbing needs."]] }
 };
 
-export default function MarketingPage({ page }) {
+export default function MarketingPage({ page }: { page: PageKey }) {
   const data = content[page];
   return <main className="inner-page"><SiteHeader/>
     <section className="inner-hero"><div className="section-kicker">{data.eyebrow}</div><h1>{data.title}</h1><p>{data.intro}</p><div className="inner-actions"><Link className="button button-blue" href="/contact">REQUEST A SERVICE <ArrowUpRight size={16}/></Link><a className="text-link" href="tel:+15551234567"><Phone size={15}/> CALL THE TEAM</a></div></section>
