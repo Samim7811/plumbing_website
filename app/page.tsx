@@ -13,11 +13,17 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const services = [
   { icon: Droplets, number: "01", title: "Leak Detection", text: "Find hidden leaks fast with careful diagnostics before a small drip becomes a big repair." },
-  { icon: Wrench, number: "02", title: "Pipe Repair", text: "Reliable pipe repairs, replacements and upgrades built to last." },
-  { icon: Waves, number: "03", title: "Drain Cleaning", text: "Clear stubborn blockages and get your sinks, showers and drains flowing again." },
-  { icon: Gauge, number: "04", title: "Water Pressure", text: "Restore consistent water pressure and improve the performance of your system." },
-  { icon: Hammer, number: "05", title: "Bathroom Fitting", text: "Professional installation of taps, showers, toilets and modern fixtures." },
-  { icon: ShieldCheck, number: "06", title: "Emergency Repairs", text: "A responsive team ready to help when an unexpected plumbing issue hits." },
+  { icon: Wrench, number: "02", title: "Pipe Repair & Replacement", text: "Reliable pipe repairs, repiping and upgrades built to last." },
+  { icon: Waves, number: "03", title: "Drain Cleaning", text: "Clear stubborn blockages and get sinks, showers and drains flowing again." },
+  { icon: Gauge, number: "04", title: "Water Pressure Solutions", text: "Restore consistent water pressure and improve system performance." },
+  { icon: Hammer, number: "05", title: "Bathroom Plumbing", text: "Toilet, shower, bathtub, faucet and fixture installation or repair." },
+  { icon: ShieldCheck, number: "06", title: "24/7 Emergency Repairs", text: "Rapid help for urgent leaks, burst pipes and unexpected plumbing issues." },
+  { icon: Droplets, number: "07", title: "Water Heater Service", text: "Water heater troubleshooting, repair, replacement and installation." },
+  { icon: Wrench, number: "08", title: "Toilet Repair & Install", text: "Fix running toilets, clogs, leaks and install modern toilet fixtures." },
+  { icon: Waves, number: "09", title: "Sewer Line Services", text: "Sewer diagnostics, line repair and replacement recommendations." },
+  { icon: Gauge, number: "10", title: "Garbage Disposal", text: "Kitchen disposal troubleshooting, repair and replacement." },
+  { icon: Hammer, number: "11", title: "Kitchen Plumbing", text: "Sink, faucet, dishwasher line and kitchen pipe installation." },
+  { icon: ShieldCheck, number: "12", title: "Sump Pump Service", text: "Sump pump inspection, maintenance, repair and replacement." },
 ];
 
 const steps = [
@@ -249,6 +255,33 @@ export default function Home() {
           <div className="repair-status"><span className="repair-status-dot"/><div><b>LEAK DETECTED</b><small>Technician is on the job</small></div><strong>FIXING</strong></div>
           <div className="repair-label repair-label-bottom">PRESSURE RESTORED <span>✓</span></div>
         </div><div className="feature-copy reveal"><div className="section-kicker">THE AQUAFLOW DIFFERENCE</div><h2>Precision in the<br/>details. <em>Care in<br/>every visit.</em></h2><p>We respect your home, your schedule and your budget. Expect tidy workspaces, honest recommendations and a team that treats your property like its own.</p><a className="button button-light" href="#contact">LET’S TALK ABOUT YOUR PROJECT <ArrowUpRight size={15}/></a></div><div className="feature-index">AF / 014</div></section>
+
+      <section className="emergency-band"><div className="emergency-mark"><Clock3 size={25}/></div><div><span>PLUMBING PROBLEM THAT CAN’T WAIT?</span><h2>Emergency help starts with one call.</h2><p>For urgent leaks or plumbing failures, call the service team and explain what is happening.</p></div><a className="button button-dark" href="tel:+15551234567"><Phone size={16}/> CALL NOW <ArrowUpRight size={15}/></a></section>
+
+      <section className="project-gallery section-pad" id="projects">
+        <div className="section-head reveal"><div><div className="section-kicker">03 / THE WORK, UP CLOSE</div><h2>Craftsmanship in<br/><em>every connection.</em></h2></div><p>Explore sample residential plumbing project visuals. Replace these with your own completed-job photos before launch.</p></div>
+        <div className="project-grid">
+          <article className="project-card project-large"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" alt="Bright renovated modern home interior"/><div><span>RESIDENTIAL PLUMBING</span><h3>Modern home upgrades</h3></div></article>
+          <article className="project-card"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85" alt="Contemporary bathroom renovation"/><div><span>BATHROOM</span><h3>Bathroom renovations</h3></div></article>
+          <article className="project-card"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=85" alt="Modern bathroom fixtures and fittings"/><div><span>FIXTURES & FITTINGS</span><h3>Fixture installation</h3></div></article>
+        </div>
+      </section>
+
+      <section className="service-area section-pad" id="areas">
+        <div className="area-copy"><div className="section-kicker">04 / WHERE WE WORK</div><h2>Local service.<br/><em>Reliable support.</em></h2><p>Serving homes and businesses across <strong>[Your City]</strong> and nearby communities. Update this list to match the actual locations your company covers.</p><div className="area-tags"><span>[City] Central</span><span>[North Side]</span><span>[South Side]</span><span>[Nearby ZIP Codes]</span></div><a className="under-link" href="#contact">CHECK SERVICE AVAILABILITY <ArrowUpRight size={15}/></a></div>
+        <div className="area-map"><div className="map-grid"/><div className="map-pin pin-a"><MapPin size={21}/><span>YOUR SERVICE AREA</span></div><div className="map-pin pin-b"><MapPin size={17}/></div><div className="map-pin pin-c"><MapPin size={17}/></div><div className="map-radius"/></div>
+      </section>
+
+      <section className="faq-section section-pad" id="faq">
+        <div className="section-head reveal"><div><div className="section-kicker">05 / GOOD TO KNOW</div><h2>Frequently asked<br/><em>questions.</em></h2></div><p>Helpful answers before you schedule a plumbing visit.</p></div>
+        <div className="faq-list">
+          <details><summary>Do you offer emergency plumbing services?<ChevronDown size={18}/></summary><p>Emergency availability depends on your location and the team’s schedule. Call the number shown on this website to confirm current availability.</p></details>
+          <details><summary>Do you provide estimates before work begins?<ChevronDown size={18}/></summary><p>Request an assessment and ask for a written estimate explaining the recommended work, parts and any applicable call-out fees before authorizing repairs.</p></details>
+          <details><summary>Which areas do you serve?<ChevronDown size={18}/></summary><p>We serve the locations listed in the Service Areas section. Replace the sample city and ZIP code labels with your real coverage area.</p></details>
+          <details><summary>Can I book a plumbing service online?<ChevronDown size={18}/></summary><p>Yes. Select a service card, complete the booking request and provide your contact details. The team can then follow up to confirm the appointment.</p></details>
+          <details><summary>Are you licensed and insured?<ChevronDown size={18}/></summary><p>Licensing and insurance vary by contractor and location. Only display this claim after verifying the company’s current credentials and coverage.</p></details>
+        </div>
+      </section>
 
       <section className="process section-pad" id="process"><div className="section-kicker reveal">03 / SIMPLE FROM START TO FINISH</div><div className="section-head"><h2 className="reveal">Three steps to<br/><em>peace of mind.</em></h2><p className="reveal">No confusing process. No guesswork. Just good people making your plumbing problems easier.</p></div><div className="steps">{steps.map(([n,t,d])=><div className="step reveal" key={n}><span className="step-number">{n}</span><div className="step-line"/><h3>{t}</h3><p>{d}</p></div>)}</div></section>
 
