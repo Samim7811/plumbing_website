@@ -597,3 +597,48 @@ button,
 .faq-list details p{max-width:720px;padding:0 4px 20px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
 @media(max-width:800px){.emergency-band{padding:28px 6%;flex-wrap:wrap}.emergency-band>div:nth-child(2){min-width:calc(100% - 90px)}.emergency-band>.button{margin-left:82px}.project-grid{grid-template-columns:1fr 1fr}.project-card.project-large{grid-column:span 2;height:280px}.project-card{height:220px}.service-area{grid-template-columns:1fr;gap:30px}.area-map{height:260px}}
 @media(max-width:520px){.emergency-band{gap:15px}.emergency-mark{width:48px;height:48px;flex-basis:48px}.emergency-band>div:nth-child(2){min-width:calc(100% - 65px)}.emergency-band>.button{margin-left:63px}.project-grid{grid-template-columns:1fr}.project-card.project-large{grid-column:auto;height:245px}.project-card{height:220px}.faq-list summary{font-size:13px}}
+
+
+/* Two-card layout on every screen size */
+.service-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px !important; }
+.service-card { min-width:0; min-height:210px; padding:clamp(16px,2.4vw,28px) !important; }
+.project-grid { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px !important; }
+.project-card,.project-card.project-large { height:clamp(190px,27vw,330px) !important; min-width:0; }
+@media(max-width:520px) {
+ .service-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+ .service-card { min-height:190px; padding:15px 13px !important; }
+ .service-card h3 { font-size:15px !important; line-height:1.25; }
+ .service-card p { font-size:11px !important; line-height:1.55; }
+ .service-card-top { gap:8px; }
+ .project-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }
+ .project-card,.project-card.project-large { height:190px !important; }
+ .project-card>div { left:11px; right:9px; bottom:12px; }
+ .project-card h3 { font-size:13px !important; line-height:1.25; }
+ .project-card span { font-size:7px !important; }
+}
+/* Compact auto-sliding Google review preview directly under the hero */
+.google-reviews-strip { padding:22px 7.2% 24px; background:#fff; border-bottom:1px solid #e3edf4; overflow:hidden; }
+.google-reviews-heading { display:flex; align-items:center; gap:12px; margin-bottom:15px; }
+.google-g { width:36px; height:36px; flex:0 0 36px; display:grid; place-items:center; border-radius:50%; background:#f3f7fb; color:#4285f4; font:800 25px Arial,sans-serif; }
+.google-reviews-heading>div:nth-child(2) { display:flex; flex-direction:column; gap:3px; flex:1; }
+.google-eyebrow { font:9px 'DM Mono',monospace; letter-spacing:.14em; color:#6b8293; }
+.google-reviews-heading strong { font:700 14px Manrope,sans-serif; color:#102b40; }
+.google-demo-note { font:8px 'DM Mono',monospace; letter-spacing:.08em; color:#8298a8; text-align:right; }
+.google-review-window { overflow:hidden; }
+.google-review-track { display:flex; gap:12px; width:max-content; animation:googleReviewSlide 28s linear infinite; }
+.google-review-window:hover .google-review-track { animation-play-state:paused; }
+.google-review-mini { width:245px; min-height:112px; padding:13px 15px; border:1px solid #e0eaf1; border-radius:11px; background:#f9fcff; box-shadow:0 4px 14px rgba(18,65,98,.05); }
+.google-review-top { display:flex; justify-content:space-between; align-items:center; gap:8px; font:700 12px Arial,sans-serif; color:#334c5e; }
+.google-review-top span { color:#f4b400; letter-spacing:2px; font-size:12px; }
+.google-review-mini p { margin:9px 0 7px; font:11px/1.5 Manrope,sans-serif; color:#637989; }
+.google-review-mini small { font:7px 'DM Mono',monospace; letter-spacing:.12em; color:#8aa0af; }
+.google-review-link { display:flex; align-items:center; justify-content:flex-end; gap:7px; margin-top:13px; color:#0879c9; font:9px 'DM Mono',monospace; letter-spacing:.08em; text-decoration:none; }
+@keyframes googleReviewSlide { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@media(max-width:600px) {
+ .google-reviews-strip { padding:17px 5% 18px; }
+ .google-reviews-heading { align-items:flex-start; }
+ .google-reviews-heading strong { font-size:12px; }
+ .google-demo-note { max-width:90px; font-size:6px; line-height:1.5; }
+ .google-review-mini { width:220px; min-height:108px; }
+}
+@media(prefers-reduced-motion:reduce) { .google-review-track { animation:none; } }
