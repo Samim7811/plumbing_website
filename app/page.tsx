@@ -129,6 +129,21 @@ export default function Home() {
         <div className="hero-bottom"><span>SCROLL TO EXPLORE <ChevronDown size={14}/></span><span>01 — QUALITY IN EVERY CONNECTION</span><span>EST. 2014</span></div>
       </section>
 
+      <section className="google-reviews-strip" aria-label="Google reviews preview">
+        <div className="google-reviews-heading">
+          <div className="google-g" aria-hidden="true">G</div>
+          <div><span className="google-eyebrow">GOOGLE REVIEWS</span><strong>Trusted service starts with real feedback.</strong></div>
+          <span className="google-demo-note">LIVE REVIEWS CONNECTED AT LAUNCH</span>
+        </div>
+        <div className="google-review-window"><div className="google-review-track">
+          <article className="google-review-mini"><div className="google-review-top"><b>Google</b><span>★★★★★</span></div><p>Connect your Google Business Profile to show a real customer review here.</p><small>VERIFIED REVIEW SLOT</small></article>
+          <article className="google-review-mini"><div className="google-review-top"><b>Google</b><span>★★★★★</span></div><p>Your customers’ feedback will appear here once the business profile is connected.</p><small>VERIFIED REVIEW SLOT</small></article>
+          <article className="google-review-mini"><div className="google-review-top"><b>Google</b><span>★★★★★</span></div><p>Show genuine feedback about punctuality, workmanship and service quality.</p><small>VERIFIED REVIEW SLOT</small></article>
+          <article className="google-review-mini"><div className="google-review-top"><b>Google</b><span>★★★★★</span></div><p>Connect the real profile before publishing customer names or review text.</p><small>VERIFIED REVIEW SLOT</small></article>
+        </div></div>
+        <a className="google-review-link" href="#contact">CONNECT GOOGLE BUSINESS PROFILE <ArrowUpRight size={14}/></a>
+      </section>
+
       <section className="trust-strip"><div><ShieldCheck/><span><b>Licensed & insured</b><small>Professional standards</small></span></div><div><Clock3/><span><b>On-time service</b><small>Your time matters</small></span></div><div><BadgeCheck/><span><b>Upfront estimates</b><small>No surprise costs</small></span></div><div><Star/><span><b>Quality guaranteed</b><small>Work done with care</small></span></div></section>
 
       <section className="intro section-pad" id="about">
@@ -261,9 +276,10 @@ export default function Home() {
       <section className="project-gallery section-pad" id="projects">
         <div className="section-head reveal"><div><div className="section-kicker">03 / THE WORK, UP CLOSE</div><h2>Craftsmanship in<br/><em>every connection.</em></h2></div><p>Explore sample residential plumbing project visuals. Replace these with your own completed-job photos before launch.</p></div>
         <div className="project-grid">
-          <article className="project-card project-large"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" alt="Bright renovated modern home interior"/><div><span>RESIDENTIAL PLUMBING</span><h3>Modern home upgrades</h3></div></article>
-          <article className="project-card"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1000&q=85" alt="Contemporary bathroom renovation"/><div><span>BATHROOM</span><h3>Bathroom renovations</h3></div></article>
-          <article className="project-card"><img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=85" alt="Modern bathroom fixtures and fittings"/><div><span>FIXTURES & FITTINGS</span><h3>Fixture installation</h3></div></article>
+          <article className="project-card"><img src="https://www.troyplumbingpros.com/uploads/1/5/5/0/155092647/plumber-troy-mi-plumbing-services-troy-michigan-emergency-plumber-troy-mi-residential-plumbing-troy-commercial-plumbing-troy-mi-drain-cleaning-troy-mi-leak-detection-troy-michigan-water-heater-repair-troy-mi-3_orig.png" alt="Plumber repairing drain pipes beneath a kitchen sink"/><div><span>UNDER-SINK REPAIR</span><h3>Pipe & drain repair</h3></div></article>
+          <article className="project-card"><img src="https://www.fbd.ie/media/fbd2018/img/plumber-insurance-1.jpg" alt="Plumber tightening water connections beneath a sink"/><div><span>LEAK DETECTION</span><h3>Leak & fitting repair</h3></div></article>
+          <article className="project-card"><img src="https://www.theyesmancan.com/media/efllsqge/dont-diy-plumbing.jpg?width=550" alt="Professional technician fixing a sink waste pipe"/><div><span>PIPE MAINTENANCE</span><h3>Drain connection service</h3></div></article>
+          <article className="project-card"><img src="https://static.wixstatic.com/media/2e059b_42c47ae21e5044d882e354df5d4436e9~mv2.png/v1/fill/w_596%2Ch_670%2Cfp_0.33_0.34%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/Frame%20110.png" alt="Plumber repairing pipe fittings under a bathroom sink"/><div><span>PLUMBING FIXTURES</span><h3>Sink plumbing repair</h3></div></article>
         </div>
       </section>
 
