@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import SiteHeader from "./components/SiteHeader";
 import dynamic from "next/dynamic";
 import { useCan3D } from "./components/useCan3D";
 
@@ -34,7 +35,6 @@ const steps = [
 
 export default function Home() {
   const can3D = useCan3D();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [sent, setSent] = useState(false);
   const [activeService, setActiveService] = useState<(typeof services)[number] | null>(null);
   const [serviceSubmitted, setServiceSubmitted] = useState(false);
@@ -82,20 +82,9 @@ export default function Home() {
     return () => cleanups.forEach((fn) => fn());
   }, []);
 
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <main>
-      <div className="topline"><span className="status-dot" /> AVAILABLE FOR BOOKINGS <span className="topline-sep">/</span> RESIDENTIAL & COMMERCIAL PLUMBING <a href="#contact">GET A FREE ESTIMATE <ArrowUpRight size={13} /></a></div>
-      <header className="header">
-        <a className="brand" href="#home" aria-label="AquaFlow home"><span className="brand-mark"><Droplets size={22} /></span><span>AQUA<span>FLOW</span><small>PLUMBING CO.</small></span></a>
-        <nav className={menuOpen ? "nav nav-open" : "nav"}>
-          <a href="#services" onClick={closeMenu}>Services</a><a href="#projects" onClick={closeMenu}>Projects</a><a href="#areas" onClick={closeMenu}>Areas</a><a href="#about" onClick={closeMenu}>About us</a><a href="#faq" onClick={closeMenu}>FAQ</a>
-          <a className="nav-mobile-cta" href="#contact" onClick={closeMenu}>Book a plumber <ArrowUpRight size={15}/></a>
-        </nav>
-        <div className="header-actions"><a className="phone-link" href="tel:+15551234567"><Phone size={15}/> +1 (555) 123-4567</a><a className="button button-dark header-cta" href="#contact">BOOK A SERVICE <ArrowUpRight size={15}/></a></div>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button>
-      </header>
+      <SiteHeader/>
 
       <section className="hero" id="home">
         <div className="hero-grid" />
