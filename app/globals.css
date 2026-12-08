@@ -555,3 +555,45 @@ button,
     transform: none !important;
   }
 }
+
+
+/* Added conversion, project, service-area and FAQ sections */
+.emergency-band{margin:0;padding:34px 7.2%;background:#dff2ff;display:flex;align-items:center;gap:24px;color:var(--navy)}
+.emergency-mark{width:58px;height:58px;flex:0 0 58px;border-radius:18px;background:#fff;color:var(--blue);display:grid;place-items:center}
+.emergency-band>div:nth-child(2){flex:1}
+.emergency-band span,.project-card span{font:9px 'DM Mono',monospace;letter-spacing:.13em;color:#52758c}
+.emergency-band h2{font:700 clamp(19px,2.4vw,29px)/1.2 Manrope,sans-serif;margin:7px 0}
+.emergency-band p{font-size:12px;color:#60788a;margin:0}
+.project-gallery{background:#f7fafc}
+.project-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;margin-top:34px}
+.project-card{height:300px;position:relative;overflow:hidden;background:#dceaf2}
+.project-card.project-large{height:360px}
+.project-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover img{transform:scale(1.06)}
+.project-card:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(5,24,41,.78))}
+.project-card>div{position:absolute;z-index:1;left:22px;right:20px;bottom:22px;color:#fff}
+.project-card span{color:#c5e6f9}
+.project-card h3{font:700 20px Manrope,sans-serif;margin:8px 0 0}
+.service-area{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.area-copy h2{font:700 clamp(38px,5vw,62px)/1.04 Manrope,sans-serif;letter-spacing:-.06em;color:var(--navy);margin:25px 0}
+.area-copy h2 em{font-style:normal;color:var(--blue)}
+.area-copy p{max-width:460px;color:var(--muted);font-size:14px;line-height:1.8}
+.area-tags{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}
+.area-tags span{padding:10px 13px;border:1px solid var(--line);background:#fff;font:10px 'DM Mono',monospace;color:#476276}
+.area-map{height:330px;position:relative;overflow:hidden;background:#eaf4f9;border:1px solid #d8e8f1}
+.map-grid{position:absolute;inset:0;background-image:linear-gradient(30deg,transparent 48%,rgba(20,121,213,.11) 49%,rgba(20,121,213,.11) 50%,transparent 51%),linear-gradient(120deg,transparent 48%,rgba(20,121,213,.1) 49%,rgba(20,121,213,.1) 50%,transparent 51%);background-size:70px 70px}
+.map-radius{position:absolute;width:220px;height:220px;border:1px dashed rgba(20,121,213,.55);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(20,121,213,.06)}
+.map-pin{position:absolute;z-index:1;color:var(--blue);display:flex;align-items:center;gap:5px}
+.map-pin span{font:9px 'DM Mono',monospace;background:var(--navy);color:white;padding:7px 9px}
+.pin-a{left:39%;top:42%}.pin-b{left:22%;top:25%}.pin-c{right:20%;bottom:23%}
+.faq-section{background:#f7fafc}
+.faq-list{max-width:850px;margin:30px auto 0;border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line);padding:0 5px}
+.faq-list summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 4px;font:700 15px Manrope,sans-serif;color:var(--navy)}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list details[open] summary{color:var(--blue)}
+.faq-list details[open] summary svg{transform:rotate(180deg)}
+.faq-list summary svg{flex:0 0 auto;transition:transform .2s}
+.faq-list details p{max-width:720px;padding:0 4px 20px;margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+@media(max-width:800px){.emergency-band{padding:28px 6%;flex-wrap:wrap}.emergency-band>div:nth-child(2){min-width:calc(100% - 90px)}.emergency-band>.button{margin-left:82px}.project-grid{grid-template-columns:1fr 1fr}.project-card.project-large{grid-column:span 2;height:280px}.project-card{height:220px}.service-area{grid-template-columns:1fr;gap:30px}.area-map{height:260px}}
+@media(max-width:520px){.emergency-band{gap:15px}.emergency-mark{width:48px;height:48px;flex-basis:48px}.emergency-band>div:nth-child(2){min-width:calc(100% - 65px)}.emergency-band>.button{margin-left:63px}.project-grid{grid-template-columns:1fr}.project-card.project-large{grid-column:auto;height:245px}.project-card{height:220px}.faq-list summary{font-size:13px}}
