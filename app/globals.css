@@ -783,3 +783,65 @@ button,
 .service-modal-static-art span { font:800 54px Manrope,sans-serif; letter-spacing:-.07em; }
 .service-modal-static-art strong { font:800 24px/1.05 Manrope,sans-serif; text-align:center; }
 .service-modal-static-art i { color:#28a8d7; font-size:18px; }
+
+
+/* Editorial plumbing guides */
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.guide-card{position:relative;display:flex;min-height:290px;flex-direction:column;padding:32px;background:linear-gradient(145deg,#f3faff,#e8f5fc);border:1px solid #d8e8f1;border-radius:16px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.guide-card:hover{transform:translateY(-5px);border-color:#83c4e6;box-shadow:0 20px 45px #0d416514}
+.guide-card-number,.guide-read{font:9px 'DM Mono',monospace;letter-spacing:.12em;color:#6e899a}
+.guide-read{position:absolute;right:28px;top:31px}
+.guide-card h2{max-width:440px;margin:38px 0 13px;font:750 clamp(22px,2.8vw,32px)/1.12 Manrope,sans-serif;letter-spacing:-.055em;color:var(--navy)}
+.guide-card p{max-width:450px;margin:0;color:#6d8291;font-size:14px;line-height:1.8}
+.guide-open{display:inline-flex;align-items:center;gap:9px;margin-top:auto;padding-top:27px;font:10px 'DM Mono',monospace;letter-spacing:.08em;color:var(--blue)}
+.guide-article{max-width:900px;margin:0 auto;padding:72px 28px 100px}
+.guide-back{display:inline-flex;margin-bottom:35px;font:10px 'DM Mono',monospace;letter-spacing:.08em;color:var(--blue)}
+.guide-article>.section-kicker{margin:0 0 24px}
+.guide-article h1{max-width:820px;margin:0;color:var(--navy);font:800 clamp(42px,7vw,76px)/1.02 Manrope,sans-serif;letter-spacing:-.07em}
+.guide-article-lede{max-width:720px;margin:24px 0 48px;color:#6d8291;font-size:19px;line-height:1.75}
+.guide-article-body{max-width:720px}
+.guide-article-body section{padding:25px 0;border-top:1px solid #e2ebf0}
+.guide-article-body h2{margin:0 0 10px;color:var(--navy);font:750 23px Manrope,sans-serif;letter-spacing:-.04em}
+.guide-article-body p{margin:0;color:#5f7687;font-size:15px;line-height:1.95}
+.guide-advice{max-width:720px;margin:35px 0;padding:28px;background:#eaf6fc;border:1px solid #d5e9f5;border-radius:14px}
+.guide-advice strong{font:750 21px Manrope;color:var(--navy)}
+.guide-advice p{color:#637c8d;font-size:13px;line-height:1.8}
+.guide-advice .button{margin-top:8px}
+/* Completed plumbing work portfolio */
+.work-gallery-wrap{width:100%}
+.work-state{padding:22px;color:#647e90}
+.work-empty{padding:55px 35px;background:#edf7fc;border:1px solid #d8e9f3;border-radius:16px}
+.work-empty>span{font:9px 'DM Mono',monospace;letter-spacing:.15em;color:#6b8799}
+.work-empty h2{margin:18px 0 10px;font:750 clamp(28px,4vw,42px) Manrope;color:var(--navy);letter-spacing:-.06em}
+.work-empty p{max-width:550px;color:#6b8292;font-size:14px;line-height:1.8}
+.work-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.work-project-card{overflow:hidden;border:1px solid #dce8ef;border-radius:15px;background:#fff;box-shadow:0 10px 30px #0b38500a}
+.work-project-image{height:270px;position:relative;overflow:hidden;background:#e8f4fa}
+.work-project-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.work-project-card:hover .work-project-image img{transform:scale(1.045)}
+.work-project-image>span{position:absolute;left:16px;bottom:16px;padding:9px 12px;background:#071d31e8;color:#fff;font:9px 'DM Mono',monospace;letter-spacing:.08em}
+.work-project-body{padding:22px 24px 25px}
+.work-project-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#7290a2;font:8px 'DM Mono',monospace;letter-spacing:.06em}
+.work-project-meta span{display:inline-flex;align-items:center;gap:6px}
+.work-project-body h2{margin:18px 0 9px;color:var(--navy);font:750 24px Manrope;letter-spacing:-.05em}
+.work-project-body p{margin:0;color:#6a8090;font-size:13px;line-height:1.8}
+.work-project-body small{display:block;margin-top:18px;color:#8196a4;font:8px 'DM Mono',monospace;letter-spacing:.1em}
+/* Admin portfolio photo uploader */
+.admin-project-manager{margin:55px 0 35px;padding:28px;background:#fff;border:1px solid #dce8ef;border-radius:14px}
+.admin-project-manager .admin-title{margin-bottom:20px}
+.admin-project-manager .admin-title h2{margin:10px 0 5px;color:var(--navy);font:750 28px Manrope;letter-spacing:-.05em}
+.admin-project-form{display:grid;gap:14px;padding:22px;background:#f4f9fc;border-radius:10px}
+.admin-project-form label{display:grid;gap:7px;color:#49677b;font-size:11px;font-weight:700}
+.admin-project-form input,.admin-project-form textarea{width:100%;min-width:0;padding:12px;border:1px solid #d7e5ed;border-radius:6px;background:#fff;color:#17364b;font-size:13px}
+.admin-project-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.admin-project-form>button,.admin-project-item>button{justify-self:start;padding:13px 17px;border:0;border-radius:5px;background:#1479d5;color:#fff;font:10px 'DM Mono',monospace;letter-spacing:.06em;cursor:pointer}
+.admin-project-form>button:disabled{opacity:.6}
+.admin-project-list{display:grid;gap:10px;margin-top:20px}
+.admin-project-item{display:flex;align-items:center;gap:14px;padding:12px;border:1px solid #e2ebf0;border-radius:9px}
+.admin-project-item img{width:76px;height:62px;object-fit:cover;border-radius:6px}
+.admin-project-item>div{flex:1;min-width:0}
+.admin-project-item strong{color:var(--navy);font-size:13px}
+.admin-project-item p{margin:5px 0 0;color:#718899;font-size:11px}
+.admin-project-item>button{background:#fff0ef;color:#b43a34}
+@media(max-width:760px){.guide-grid,.work-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.guide-card{min-height:260px;padding:18px}.guide-card-number,.guide-read{font-size:7px}.guide-read{right:15px;top:19px}.guide-card h2{margin:35px 0 10px;font-size:19px}.guide-card p{font-size:12px;line-height:1.65}.guide-open{font-size:8px;padding-top:20px}.work-project-image{height:180px}.work-project-body{padding:15px}.work-project-body h2{font-size:18px}.work-project-body p{font-size:11px}.work-project-meta{font-size:7px}.guide-article{padding:48px 7% 75px}.guide-article-lede{font-size:16px}.guide-article-body h2{font-size:20px}.guide-article-body p{font-size:14px}.admin-project-manager{padding:16px;margin-top:35px}.admin-project-form{padding:15px}.admin-project-form-row{grid-template-columns:1fr}.admin-project-item{align-items:flex-start;flex-wrap:wrap}.admin-project-item>button{margin-left:auto}}
+@media(max-width:420px){.guide-grid,.work-project-grid{grid-template-columns:1fr}.guide-card{min-height:230px}.work-project-image{height:220px}.work-project-body h2{font-size:21px}}
