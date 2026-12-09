@@ -777,3 +777,9 @@ button,
  .service-page-card .under-link { font-size:8px; }
  .booking-form-page .booking-form-row,.booking-form-compact .booking-form-row { grid-template-columns:1fr; gap:10px; }
 }
+
+
+.service-modal-static-art { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:#0b4f7a; background:radial-gradient(circle at 50% 42%,#fff 0%,#e4f4fc 48%,#cde8f8 100%); }
+.service-modal-static-art span { font:800 54px Manrope,sans-serif; letter-spacing:-.07em; }
+.service-modal-static-art strong { font:800 24px/1.05 Manrope,sans-serif; text-align:center; }
+.service-modal-static-art i { color:#28a8d7; font-size:18px; }
