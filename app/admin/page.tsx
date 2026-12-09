@@ -39,7 +39,7 @@ export default function AdminPage() {
         if (response.status === 401) return;
         const data = await response.json();
         if (!response.ok) throw new Error(data.error || "Could not load bookings.");
-        setBookings(data.bookings); setLoggedIn(true);
+        setBookings(data.bookings); setLoggedIn(true); void loadProjects();
       } catch (e) { setError(e instanceof Error ? e.message : "Could not load bookings."); }
     })();
   }, []);
