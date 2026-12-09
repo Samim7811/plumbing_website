@@ -1,0 +1,6 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import SiteHeader from "../../components/SiteHeader";
+import {guideData} from "../../components/GuideCatalog";
+export function generateStaticParams(){return guideData.map(g=>({slug:g.slug}))}
+export default async function GuideArticle({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const guide=guideData.find(g=>g.slug===slug);if(!guide)notFound();return <main className="inner-page"><SiteHeader/><article className="guide-article"><Link href="/guides" className="guide-back">← ALL PLUMBING GUIDES</Link><span className="section-kicker">AQUAFLOW HOMEOWNER RESOURCE · {guide.read}</span><h1>{guide.title}</h1><p className="guide-article-lede">{guide.excerpt}</p><div className="guide-article-body">{guide.sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}</div><aside className="guide-advice"><strong>Not sure what to do next?</strong><p>If the issue is recurring, worsening or may create a safety risk, contact a qualified plumbing professional.</p><Link href="/contact" className="button button-blue">REQUEST A SERVICE ↗</Link></aside><Link href="/guides" className="guide-back">← BACK TO ALL GUIDES</Link></article></main>}
