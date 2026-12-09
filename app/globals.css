@@ -845,3 +845,31 @@ button,
 .admin-project-item>button{background:#fff0ef;color:#b43a34}
 @media(max-width:760px){.guide-grid,.work-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.guide-card{min-height:260px;padding:18px}.guide-card-number,.guide-read{font-size:7px}.guide-read{right:15px;top:19px}.guide-card h2{margin:35px 0 10px;font-size:19px}.guide-card p{font-size:12px;line-height:1.65}.guide-open{font-size:8px;padding-top:20px}.work-project-image{height:180px}.work-project-body{padding:15px}.work-project-body h2{font-size:18px}.work-project-body p{font-size:11px}.work-project-meta{font-size:7px}.guide-article{padding:48px 7% 75px}.guide-article-lede{font-size:16px}.guide-article-body h2{font-size:20px}.guide-article-body p{font-size:14px}.admin-project-manager{padding:16px;margin-top:35px}.admin-project-form{padding:15px}.admin-project-form-row{grid-template-columns:1fr}.admin-project-item{align-items:flex-start;flex-wrap:wrap}.admin-project-item>button{margin-left:auto}}
 @media(max-width:420px){.guide-grid,.work-project-grid{grid-template-columns:1fr}.guide-card{min-height:230px}.work-project-image{height:220px}.work-project-body h2{font-size:21px}}
+
+
+/* Google reviews page */
+.google-reviews-page { width: min(1180px, calc(100% - 52px)); margin: 0 auto; padding: 70px 0 100px; }
+.google-rating-panel { display:flex; align-items:center; justify-content:space-between; gap:28px; padding:30px; border:1px solid #dce8ef; border-radius:24px; background:#f2f9fd; margin-bottom:34px; }
+.google-rating-brand { display:flex; align-items:center; gap:14px; }
+.google-rating-g { display:grid; place-items:center; width:54px; height:54px; border-radius:16px; background:white; color:#4285f4; font-size:34px; font-weight:800; }
+.google-rating-number { font-size:42px; line-height:1; font-weight:750; color:#102536; }
+.google-rating-stars { color:#f4b400; letter-spacing:3px; font-size:20px; }
+.google-rating-meta { color:#6d7e89; font-size:14px; margin-top:6px; }
+.google-review-actions { display:flex; gap:12px; flex-wrap:wrap; }
+.google-review-actions a { text-decoration:none; }
+.google-review-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+.google-review-card { padding:24px; border:1px solid #dce8ef; border-radius:20px; background:#fff; min-height:210px; box-shadow:0 12px 35px rgba(24,65,88,.05); }
+.google-review-card-top { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.google-review-avatar { display:grid; place-items:center; width:42px; height:42px; border-radius:50%; background:#e5f3fb; color:#1976bd; font-weight:750; }
+.google-review-author { color:#122b3d; font-weight:700; }
+.google-review-date { color:#83939d; font-size:12px; margin-top:3px; }
+.google-review-card p { color:#667985; line-height:1.75; margin:12px 0 0; }
+.google-review-empty { padding:34px; border:1px dashed #b9cedb; border-radius:20px; text-align:center; color:#637986; background:#f8fbfd; }
+.google-review-empty h2 { color:#132c3e; margin:0 0 10px; }
+@media(max-width:760px) {
+ .google-reviews-page { width:calc(100% - 40px); padding:44px 0 70px; }
+ .google-rating-panel { align-items:flex-start; flex-direction:column; padding:22px; }
+ .google-review-list { grid-template-columns:1fr; }
+ .google-review-actions { width:100%; }
+ .google-review-actions .button { width:100%; justify-content:center; }
+}
