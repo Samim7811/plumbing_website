@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Droplets, Wrench, Waves, Gauge, Hammer, ShieldCheck, ArrowUpRight, X } from "lucide-react";
 import BookingForm from "./BookingForm";
+import { useCan3D } from "./useCan3D";
 
 const PlumberPush3D = dynamic(() => import("./PlumberPush3D"), { ssr:false });
 const services = [
@@ -20,10 +21,11 @@ const services = [
  {icon:ShieldCheck,number:"12",title:"Sump Pump Service",text:"Sump pump inspection, maintenance, repair and replacement."}
 ];
 export default function ServicesCatalog(){
+ const can3D = useCan3D();
  const [selected,setSelected]=useState<(typeof services)[number]|null>(null);
  useEffect(()=>{if(!selected)return;const old=document.body.style.overflow;document.body.style.overflow="hidden";const key=(e:KeyboardEvent)=>{if(e.key==="Escape")setSelected(null)};window.addEventListener("keydown",key);return()=>{document.body.style.overflow=old;window.removeEventListener("keydown",key)}},[selected]);
  return <>
   <div className="inner-card-grid service-page-grid">{services.map(service=>{const Icon=service.icon;return <button type="button" className="inner-info-card service-page-card" key={service.number} onClick={()=>setSelected(service)}><span className="inner-card-number">{service.number}</span><div className="inner-card-icon"><Icon size={23}/></div><h2>{service.title}</h2><p>{service.text}</p><span className="under-link">REQUEST THIS SERVICE <ArrowUpRight size={14}/></span></button>})}</div>
-  {selected&&<div className="service-modal-backdrop service-page-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><section className="service-modal service-page-modal" role="dialog" aria-modal="true" aria-labelledby="service-page-modal-title"><button className="service-modal-close" type="button" aria-label="Close booking form" onClick={()=>setSelected(null)}><X size={20}/></button><div className="plumber-stage"><PlumberPush3D/><div className="repair-label repair-label-top">AQUAFLOW · READY TO HELP</div></div><div className="service-modal-content"><span className="section-kicker">SERVICE {selected.number} / BOOK A PLUMBER</span><h2 id="service-page-modal-title">{selected.title}</h2><p className="booking-intro">{selected.text}</p><BookingForm initialService={selected.title} compact/></div></section></div>}
+  {selected&&<div className="service-modal-backdrop service-page-modal-backdrop" role="presentation" onMouseDown={e=>{if(e.target===e.currentTarget)setSelected(null)}}><section className="service-modal service-page-modal" role="dialog" aria-modal="true" aria-labelledby="service-page-modal-title"><button className="service-modal-close" type="button" aria-label="Close booking form" onClick={()=>setSelected(null)}><X size={20}/></button><div className="plumber-stage">{can3D ? <PlumberPush3D/> : <div className="service-modal-static-art"><span>24/7</span><strong>PLUMBING<br/>SUPPORT</strong><i>●</i></div>}<div className="repair-label repair-label-top">AQUAFLOW · READY TO HELP</div></div><div className="service-modal-content"><span className="section-kicker">SERVICE {selected.number} / BOOK A PLUMBER</span><h2 id="service-page-modal-title">{selected.title}</h2><p className="booking-intro">{selected.text}</p><BookingForm initialService={selected.title} compact/></div></section></div>}
  </>;
 }
