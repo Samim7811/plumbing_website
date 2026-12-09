@@ -12,7 +12,7 @@ export default async function GoogleReviews() {
   const apiKey = process.env.GOOGLE_PLACES_API_KEY;
   const placeId = process.env.GOOGLE_PLACE_ID;
   const writeReviewUrl = process.env.GOOGLE_WRITE_REVIEW_URL ||
-    (placeId ? `https://search.google.com/local/writereview?placeid=${placeId}` : "");
+    (placeId ? `https://search.google.com/local/writereview?placeid=${placeId}` : "https://www.google.com/maps/search/?api=1&query=AquaFlow%20Plumbing%20Co.");
   let rating: number | null = null;
   let totalReviews: number | null = null;
   let reviews: GoogleReview[] = [];
@@ -50,7 +50,7 @@ export default async function GoogleReviews() {
         </div>
       </div>
       <div className="google-review-actions">
-        {writeReviewUrl ? <a className="button button-blue" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">WRITE A GOOGLE REVIEW <Star size={16}/></a> : <span className="google-rating-meta">Add GOOGLE_PLACE_ID or GOOGLE_WRITE_REVIEW_URL to enable review submissions.</span>}
+        <a className="button button-blue" href={writeReviewUrl} target="_blank" rel="noopener noreferrer">WRITE A GOOGLE REVIEW <Star size={16}/></a>
         {mapsUrl ? <a className="button button-dark" href={mapsUrl} target="_blank" rel="noopener noreferrer">VIEW ON GOOGLE</a> : null}
       </div>
     </div>
