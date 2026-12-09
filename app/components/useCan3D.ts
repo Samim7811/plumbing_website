@@ -8,7 +8,7 @@ export function useCan3D() {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const canvas = document.createElement("canvas");
       const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-      setOk(!reduce && window.innerWidth >= 768 && !!gl);
+      setOk(!reduce && window.innerWidth >= 360 && !!gl);
     } catch {
       setOk(false);
     }
