@@ -694,3 +694,17 @@ button,
   .feature-band .feature-copy h2 { font-size:clamp(36px,10vw,43px) !important; }
   .feature-band .feature-copy .button-light { width:100%; }
 }
+
+
+/* Restore the 3D plumber model on mobile without letting it overlap the copy */
+@media (max-width:760px) {
+  .feature-band { display:flex !important; flex-direction:column !important; min-height:0 !important; }
+  .feature-band .feature-art { display:block !important; position:relative !important; width:100% !important; height:340px !important; min-height:340px !important; max-height:340px !important; overflow:hidden !important; flex:0 0 340px !important; order:0; }
+  .feature-band .feature-art canvas { display:block !important; width:100% !important; height:100% !important; }
+  .feature-band .feature-copy { order:1; width:100% !important; padding:52px 7% 82px !important; }
+  .feature-band .feature-index { bottom:22px; }
+}
+@media (max-width:390px) {
+  .feature-band .feature-art { height:300px !important; min-height:300px !important; max-height:300px !important; flex-basis:300px !important; }
+  .feature-band .feature-copy { padding:45px 7% 78px !important; }
+}
