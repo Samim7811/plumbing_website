@@ -708,3 +708,31 @@ button,
   .feature-band .feature-art { height:300px !important; min-height:300px !important; max-height:300px !important; flex-basis:300px !important; }
   .feature-band .feature-copy { padding:45px 7% 78px !important; }
 }
+
+
+/* Mobile typography scale: keep desktop typography exactly as designed */
+@media (max-width:760px) {
+  .hero h1 { font-size:clamp(38px,9.6vw,54px) !important; line-height:1.04 !important; letter-spacing:-.065em !important; }
+  .intro h2,.section-head h2,.process h2 { font-size:clamp(35px,8.8vw,44px) !important; line-height:1.08 !important; }
+  .feature-copy h2 { font-size:clamp(36px,9vw,46px) !important; line-height:1.08 !important; }
+  .testimonial h2 { font-size:clamp(33px,8.4vw,42px) !important; line-height:1.1 !important; }
+  .contact h2 { font-size:clamp(38px,9vw,48px) !important; line-height:1.08 !important; }
+  .area-copy h2 { font-size:clamp(36px,8.8vw,46px) !important; line-height:1.08 !important; }
+  .inner-hero h1 { font-size:clamp(36px,9vw,52px) !important; line-height:1.06 !important; }
+  .inner-contact h2 { font-size:clamp(30px,7.5vw,38px) !important; }
+  .project-gallery .section-head h2 { font-size:clamp(35px,8.8vw,44px) !important; }
+  .hero-art { transform:scale(.88); transform-origin:top center; }
+}
+@media (max-width:390px) {
+  .hero h1 { font-size:clamp(35px,9.2vw,41px) !important; }
+  .intro h2,.section-head h2,.process h2 { font-size:clamp(32px,8.4vw,37px) !important; }
+  .feature-copy h2 { font-size:clamp(33px,8.8vw,38px) !important; }
+  .testimonial h2 { font-size:clamp(30px,8vw,35px) !important; }
+  .contact h2 { font-size:clamp(35px,8.8vw,40px) !important; }
+  .hero-art { transform:scale(.82); margin-bottom:-45px; }
+}
+/* Preserve the 3D scene layer on compact screens */
+@media (max-width:760px) {
+  .hero-art .stage3d { display:block !important; position:absolute !important; inset:0 !important; z-index:2 !important; }
+  .repair-scene .stage3d { display:block !important; position:absolute !important; inset:0 !important; z-index:2 !important; }
+}
