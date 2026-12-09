@@ -1,5 +1,3 @@
-"use server";
-
 import { Star } from "lucide-react";
 
 type GoogleReview = {
