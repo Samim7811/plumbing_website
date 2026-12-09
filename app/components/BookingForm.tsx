@@ -1,5 +1,6 @@
 "use client";
-import { FormEvent, useState } from "react";
+import { useState } from "react";
+import type { FormEvent } from "react";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 
 const serviceOptions = ["Leak Detection","Pipe Repair & Replacement","Drain Cleaning","Water Pressure Solutions","Bathroom Plumbing","24/7 Emergency Repairs","Water Heater Service","Toilet Repair & Install","Sewer Line Services","Garbage Disposal","Kitchen Plumbing","Sump Pump Service","General Plumbing Service"];
