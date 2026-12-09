@@ -92,7 +92,7 @@ export default function Home() {
           <div className="eyebrow"><span className="eyebrow-line"/> YOUR LOCAL FLOW EXPERTS <span className="eyebrow-pill">LICENSED & INSURED</span></div>
           <h1>When water<br/>works, <em>life flows.</em></h1>
           <p className="hero-lede">Thoughtful plumbing. Dependable people. From the first drip to the final fitting, we keep your space running smoothly.</p>
-          <div className="hero-buttons"><a className="button button-blue" href="#contact">SCHEDULE A SERVICE <ArrowUpRight size={16}/></a><a className="text-link" href="#services">EXPLORE SERVICES <ArrowRight size={16}/></a></div>
+          <div className="hero-buttons"><button className="button button-blue" type="button" onClick={() => { setActiveService({ ...services[0], number: "00", title: "General Plumbing Service", text: "Tell us what plumbing help you need and our team will get back to you." }); setServiceSubmitted(false); setServiceError(""); }}>SCHEDULE A SERVICE <ArrowUpRight size={16}/></button><a className="text-link" href="#services">EXPLORE SERVICES <ArrowRight size={16}/></a></div>
           <div className="hero-proof"><div className="avatar-stack"><span>J</span><span>M</span><span>A</span><span>+</span></div><div><div className="stars">★★★★★</div><small>Trusted by homeowners & businesses</small></div></div>
         </div>
         <div className="hero-art" aria-label="Decorative three-dimensional plumbing pipe illustration">
