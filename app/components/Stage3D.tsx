@@ -17,7 +17,7 @@ export default function Stage3D({ children, z = 7, fov = 40 }: { children: React
   }, []);
   return (
     <div ref={ref} className="stage3d" aria-hidden="true">
-      <Canvas frameloop={visible ? "always" : "never"} dpr={[1, 1.75]} camera={{ position: [0, 0, z], fov }} gl={{ antialias: true, alpha: true }}>
+      <Canvas frameloop={visible ? "always" : "never"} dpr={typeof window !== "undefined" && window.innerWidth < 768 ? [1, 1.2] : [1, 1.75]} camera={{ position: [0, 0, z], fov }} gl={{ antialias: true, alpha: true }}>
         <ambientLight intensity={0.8} />
         <directionalLight position={[4, 5, 5]} intensity={2.4} />
         <directionalLight position={[-5, 2, 2]} intensity={0.8} color="#ffd9a8" />
